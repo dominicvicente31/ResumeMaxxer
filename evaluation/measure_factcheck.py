@@ -30,10 +30,12 @@ RESULTS_PATH = Path(__file__).parent / "factcheck_results.csv"
 
 
 def load_items(path: Path = SET_PATH) -> list[dict]:
+    """The labeled bullets in evaluation/factcheck_set.json."""
     return json.loads(path.read_text(encoding="utf-8"))["items"]
 
 
 def measure(items: list[dict], judge: bool = False) -> tuple[dict, list[dict]]:
+    """Run the fact guard on every labeled bullet; report catch rate by kind and false alarms."""
     rows = []
     for item in items:
         flags = factcheck.unsupported_claims(item["bullet"], item["facts"], item["context"], judge=judge)

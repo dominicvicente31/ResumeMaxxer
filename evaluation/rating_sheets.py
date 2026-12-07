@@ -72,6 +72,7 @@ def _write(path: Path, header: list[str], rows: list[list]) -> None:
 
 
 def make(results_csv: Path | None) -> None:
+    """Write shuffled, blind rating sheets for each rater plus answer keys, from a saved run."""
     provider = llm.provider()
     cases = _cases(results_csv)
     bullets_before, bullets_after, factual = [], [], []
@@ -132,12 +133,14 @@ def _column(path: Path, column: str) -> list[str] | None:
 
 
 def spearman(x: list[float], y: list[float]) -> float:
+    """Spearman rank correlation between two lists of scores."""
     from scipy.stats import spearmanr
 
     return float(spearmanr(x, y).statistic)
 
 
 def cohen_kappa(x: list[str], y: list[str]) -> float:
+    """Cohen's kappa: agreement between two raters' labels beyond chance."""
     labels = sorted(set(x) | set(y))
     n = len(x)
     observed = sum(a == b for a, b in zip(x, y)) / n
@@ -151,6 +154,7 @@ def _pairs(sheets: dict[str, list]) -> list[tuple[str, str]]:
 
 
 def agree() -> dict:
+    """Agreement between raters, and between raters and each metric, from the filled-in sheets."""
     report: dict = {}
 
     clarity = {r: v for r in RATERS if (v := _column(RATINGS_DIR / f"clarity_{r}.csv", "clarity_1_to_5"))}

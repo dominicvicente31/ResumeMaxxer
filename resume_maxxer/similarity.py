@@ -83,6 +83,7 @@ TOP_BAND = "Strong"
 
 
 def normalize(text: str) -> str:
+    """Lowercase, keep tech names like C++ as single tokens, and map synonyms to one spelling."""
     text = _SPECIAL_RE.sub(lambda match: f" {SPECIAL_TOKENS[match.group()]} ", text.lower())
     return _SYNONYM_RE.sub(lambda match: SYNONYMS[match.group()], text)
 
@@ -100,6 +101,7 @@ def _trained_vectorizer() -> TfidfVectorizer | None:
 
 
 def is_trained() -> bool:
+    """True when a vectorizer trained on job postings is saved in models/."""
     return _trained_vectorizer() is not None
 
 
@@ -119,6 +121,7 @@ def match_score(resume_text: str, job_text: str) -> float:
 
 
 def score_band(score: float) -> str:
+    """Weak / Fair / Strong label for a wording-overlap score, using the calibrated BANDS."""
     for upper_bound, label in BANDS:
         if score < upper_bound:
             return label

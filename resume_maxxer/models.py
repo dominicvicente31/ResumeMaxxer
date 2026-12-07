@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass, field
 
 @dataclass
 class Contact:
+    """Name and ways to reach the student."""
     name: str = ""
     email: str = ""
     phone: str = ""
@@ -16,6 +17,7 @@ class Contact:
 
 @dataclass
 class Education:
+    """One school, degree and dates."""
     school: str = ""
     degree: str = ""
     dates: str = ""
@@ -49,6 +51,7 @@ class Section:
 
 @dataclass
 class Resume:
+    """A whole resume: contact, education, experience, projects, skills and kept extra sections."""
     contact: Contact = field(default_factory=Contact)
     education: list[Education] = field(default_factory=list)
     experience: list[Entry] = field(default_factory=list)
@@ -57,10 +60,12 @@ class Resume:
     other_sections: list[Section] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        """Plain dict form, used for JSON (API responses, browser history, evaluation files)."""
         return asdict(self)
 
     @classmethod
     def from_dict(cls, data: dict) -> Resume:
+        """Rebuild a Resume from to_dict() output; missing keys get defaults."""
         return cls(
             contact=Contact(**data.get("contact", {})),
             education=[Education(**e) for e in data.get("education", [])],

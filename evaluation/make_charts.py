@@ -38,11 +38,13 @@ INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e6e5df"
 
 
 def load(path: Path) -> list[dict]:
+    """Rows of a results CSV as dicts."""
     with path.open(encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
 def paired(rows: list[dict], metric: str) -> list[tuple[str, float, float]]:
+    """(case, before, after) for one metric, skipping alignment grades of -1."""
     pairs = []
     for row in rows:
         before, after = float(row[f"{metric}_before"]), float(row[f"{metric}_after"])
@@ -53,6 +55,7 @@ def paired(rows: list[dict], metric: str) -> list[tuple[str, float, float]]:
 
 
 def test(pairs: list[tuple[str, float, float]]) -> str:
+    """Paired Wilcoxon signed-rank test on before vs. after, as a short sentence."""
     diffs = [after - before for _, before, after in pairs]
     if len(pairs) < 6 or not any(diffs):
         return "n/a (too few cases or no change)"
@@ -61,6 +64,7 @@ def test(pairs: list[tuple[str, float, float]]) -> str:
 
 
 def provider_note(rows: list[dict]) -> str:
+    """Footnote naming the provider, with a loud label for stand-in runs."""
     providers = {row.get("provider", "unknown") for row in rows}
     if "standin" in providers:
         return "STAND-IN RUN: replies written ahead of time, not by the Claude API"
@@ -78,6 +82,7 @@ def _style(ax) -> None:
 
 
 def slope_chart(pairs, title: str, limits, note: str, out: Path) -> None:
+    """Before/after slope chart: one line per case, means marked, saved as PNG."""
     fig, ax = plt.subplots(figsize=(5, 5), dpi=150)
     _style(ax)
     for _, before, after in pairs:
@@ -105,6 +110,7 @@ def slope_chart(pairs, title: str, limits, note: str, out: Path) -> None:
 
 
 def accuracy_chart(rows, note: str, out: Path) -> None:
+    """Dot chart of rule-based factual accuracy per case, saved as PNG."""
     values = [float(row["factual_accuracy"]) for row in rows]
     fig, ax = plt.subplots(figsize=(6, 3), dpi=150)
     _style(ax)
