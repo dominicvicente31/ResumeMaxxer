@@ -552,6 +552,43 @@ await check("W8: Download PDF builds the created resume with the edited bullet",
   expect(fs.readFileSync(saved).subarray(0, 4).toString() === "%PDF", "not a PDF");
   await page.screenshot({ path: path.join(SHOTS, "10-create-review.png"), fullPage: true });
 });
+await check("W8: words the model added are highlighted, the student's own are not", async () => {
+  const marks = await page.locator(".drafted-bullet mark.added").count();
+  const legend = await page.getByText(/aren't in what you wrote\. Keep them only if they're true/).isVisible();
+  expect(marks > 0 === legend, `highlights (${marks}) and the legend (${legend}) disagree`);
+  if (!WITH_KEY) expect(marks === 0, "without a key the bullets are the facts, so nothing should be highlighted");
+  const edited = page.locator(".drafted-bullet", { hasText: "Cleaned and sorted glassware for 12 lab sections" });
+  expect((await edited.locator("mark").count()) === 0, "the student's edited bullet should not be highlighted");
+});
+await check("W8: Add a bullet checks it and adds it to the entry", async () => {
+  const card = page.locator(".card", { has: page.getByRole("heading", { name: /Lab Assistant/ }) });
+  await card.getByRole("button", { name: "Add a bullet" }).click();
+  await card.getByLabel("New bullet").fill("Trained 3 new lab assistants on safety rules");
+  await card.getByRole("button", { name: "Add", exact: true }).click();
+  await card.locator(".drafted-bullet", { hasText: "Trained 3 new lab assistants on safety rules" }).waitFor();
+  expect(await card.getByText(/"3" isn't in what you wrote/).isVisible(), "new number in an added bullet not flagged");
+});
+await check("W8: Redraft rewrites one entry and leaves the others alone", async () => {
+  const card = page.locator(".card", { has: page.getByRole("heading", { name: /Pond Water Study/ }) });
+  const [request] = await Promise.all([
+    page.waitForRequest((r) => r.url().endsWith("/api/draft")),
+    card.getByRole("button", { name: "Redraft Pond Water Study" }).click(),
+  ]);
+  const sent = JSON.parse(request.postData()).resume;
+  expect(sent.projects.length === 1 && sent.experience.length === 0, "redraft should send only that entry");
+  await page.waitForFunction(() => !document.body.textContent.includes("Redrafting…"), null, { timeout: 120000 });
+  expect((await card.locator(".drafted-bullet").count()) >= 1, "redrafted entry has no bullets");
+  if (!WITH_KEY) expect(await card.locator(".drafted-bullet").getByText("measured pH at three ponds", { exact: true }).isVisible(), "without a key the redraft is the facts");
+  expect(await page.getByText("Cleaned and sorted glassware for 12 lab sections").isVisible(), "redraft changed another entry");
+});
+await check("W8: Check against a job opens Upload with the created resume as a .txt", async () => {
+  await page.getByRole("button", { name: "Check against a job" }).click();
+  await page.waitForURL(/\/upload$/);
+  await page.getByText("sam_rivera_resume.txt").first().waitFor();
+  expect(await page.locator(".preview-text").getByText(/Sam Rivera/).first().isVisible(), "preview doesn't show the created resume");
+  await go("/create");
+  await page.getByRole("heading", { name: "Your new resume" }).waitFor();
+});
 await check("W8: the drafted resume survives a reload, and Edit answers keeps them", async () => {
   await page.reload({ waitUntil: "networkidle" });
   await page.getByText("Cleaned and sorted glassware for 12 lab sections").waitFor();

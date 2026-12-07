@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import DownloadMenu from "../components/DownloadMenu.jsx";
-import { checkBullet, draftResume } from "../api/client.js";
-import { ISSUE_HELP, describeFlags } from "../review/bulletReview.js";
+import { useUpload } from "../context/UploadContext.jsx";
+import { MIN_JOB_DESCRIPTION_CHARS, checkBullet, draftResume, resumeAsText } from "../api/client.js";
+import { ISSUE_HELP, addedWords, describeAdded, describeFlags } from "../review/bulletReview.js";
 
 /**
  * Create a resume from scratch (work plan W8): a questionnaire, then a review of
  * the drafted bullets, then Download PDF (Word and plain text behind the arrow).
+ *
+ * In the review, words the model wrote that aren't in the student's answers are
+ * highlighted (design suggestion 1). Each entry can get a bullet of the
+ * student's own or be redrafted alone, and "Check against a job" hands the
+ * resume to the Upload page as a .txt file.
  *
  * The student's answers and the drafted resume are kept in this browser
  * (cleared by "Clear all my data"), so a reload doesn't lose them.
@@ -105,11 +111,25 @@ function EntryFields({ kind, index, entry, onChange, onRemove }) {
   );
 }
 
-function DraftedBullet({ bullet, entry, onSave, onRemove }) {
+/** Fact-guard flags and clarity issues for a bullet the student wrote or changed. */
+async function checkOwnBullet(text, entry) {
+  const checks = await checkBullet(text, { facts: entry.facts, context: `${entry.title} ${entry.organization}` });
+  return { text, flags: checks.flags, issues: checks.issues, own: true };
+}
+
+/** A drafted bullet with the words the model added marked. The student's own wording is shown as is. */
+function BulletText({ bullet, sources }) {
+  if (bullet.own) return <span>{bullet.text}</span>;
+  const { segments } = addedWords(bullet.text, sources);
+  return <span>{segments.map((s, i) => (s.added ? <mark key={i} className="added">{s.text}</mark> : s.text))}</span>;
+}
+
+function DraftedBullet({ bullet, entry, sources, onSave, onRemove }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(bullet.text);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const addedNote = bullet.own ? "" : describeAdded(addedWords(bullet.text, sources).phrases);
 
   const saveEdit = async () => {
     const text = draft.trim();
@@ -117,8 +137,7 @@ function DraftedBullet({ bullet, entry, onSave, onRemove }) {
     setBusy(true);
     setError("");
     try {
-      const checks = await checkBullet(text, { facts: entry.facts, context: `${entry.title} ${entry.organization}` });
-      onSave({ text, flags: checks.flags, issues: checks.issues });
+      onSave(await checkOwnBullet(text, entry));
       setEditing(false);
     } catch (err) {
       setError(err.message || "That didn't work. Try again.");
@@ -140,7 +159,8 @@ function DraftedBullet({ bullet, entry, onSave, onRemove }) {
         </div>
       ) : (
         <>
-          <span>{bullet.text}</span>
+          <BulletText bullet={bullet} sources={sources} />
+          {addedNote && <div className="flag">{addedNote}</div>}
           {bullet.flags?.length > 0 && <div className="flag">{describeFlags(bullet.flags)}</div>}
           {bullet.issues?.length > 0 && (
             <details className="issues">
@@ -159,12 +179,54 @@ function DraftedBullet({ bullet, entry, onSave, onRemove }) {
   );
 }
 
+function AddBullet({ entry, onAdd }) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const close = () => { setOpen(false); setDraft(""); setError(""); };
+
+  const add = async () => {
+    const text = draft.trim();
+    if (!text) { setError("Write the bullet first."); return; }
+    setBusy(true);
+    setError("");
+    try {
+      onAdd(await checkOwnBullet(text, entry));
+      close();
+    } catch (err) {
+      setError(err.message || "That didn't work. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!open) return <button type="button" className="button small" onClick={() => setOpen(true)}>Add a bullet</button>;
+  return (
+    <div className="bullet-edit">
+      <textarea aria-label="New bullet" rows={2} value={draft} autoFocus onChange={(e) => setDraft(e.target.value)}
+        placeholder="Trained two new student assistants on the checkout desk"
+        onKeyDown={(e) => { if (e.key === "Escape" && !busy) { e.preventDefault(); close(); } }} />
+      <div className="bullet-actions">
+        <button type="button" className="button small primary" onClick={add} disabled={busy}>{busy ? "Checking…" : "Add"}</button>
+        <button type="button" className="button small" onClick={close} disabled={busy}>Cancel</button>
+      </div>
+      {error && <p className="field-help error">{error}</p>}
+    </div>
+  );
+}
+
 export default function CreatePage() {
+  const navigate = useNavigate();
+  const upload = useUpload();
   const [answers, setAnswers] = useState(() => load(ANSWERS_KEY, BLANK));
   const [result, setResult] = useState(() => load(RESULT_KEY, null));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [downloadError, setDownloadError] = useState("");
+  const [redrafting, setRedrafting] = useState(null); // entry index being redrafted
+  const [entryErrors, setEntryErrors] = useState({}); // entry index -> message
+  const [handingOff, setHandingOff] = useState(false);
 
   // An untouched form isn't saved, so "Clear all my data" leaves nothing behind.
   useEffect(() => save(ANSWERS_KEY, JSON.stringify(answers) === JSON.stringify(BLANK) ? null : answers), [answers]);
@@ -209,6 +271,51 @@ export default function CreatePage() {
       });
     };
     const flagged = result.entries.flatMap((e) => e.bullets).filter((b) => b.flags?.length).length;
+    const sourcesFor = (entry) => [...entry.facts, entry.title, entry.organization, ...resume.skills];
+    const anyAdded = result.entries.some((e, i) =>
+      e.bullets.some((b) => !b.own && addedWords(b.text, sourcesFor(allEntries[i])).phrases.length));
+
+    // One model call for one entry: the same /api/draft route, sent a resume holding only that entry.
+    const redraft = async (entryIndex) => {
+      const source = allEntries[entryIndex];
+      if (result.entries[entryIndex].bullets.some((b) => b.own)
+        && !window.confirm("Redrafting replaces this entry's bullets, including the ones you wrote or edited. Redraft anyway?")) return;
+      const isProject = entryIndex >= resume.experience.length;
+      const only = { ...source, bullets: [] };
+      setRedrafting(entryIndex);
+      setEntryErrors((errors) => ({ ...errors, [entryIndex]: "" }));
+      try {
+        const fresh = await draftResume(
+          { contact: resume.contact, education: [], experience: isProject ? [] : [only], projects: isProject ? [only] : [], skills: [], other_sections: [] },
+          answers.jobDescription.trim(),
+        );
+        changeBullets(entryIndex, () => fresh.entries[0].bullets);
+        if (fresh.warnings?.length) setEntryErrors((errors) => ({ ...errors, [entryIndex]: fresh.warnings.join(" ") }));
+      } catch (err) {
+        setEntryErrors((errors) => ({ ...errors, [entryIndex]: err.message || "That entry couldn't be redrafted. Try again." }));
+      } finally {
+        setRedrafting(null);
+      }
+    };
+
+    // Hand the resume to the Upload page as a .txt file, so it gets graded against a job like any upload.
+    const checkAgainstJob = async () => {
+      setHandingOff(true);
+      setDownloadError("");
+      try {
+        const text = await resumeAsText(resume);
+        const name = resume.contact.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "my";
+        upload.reset();
+        upload.setFile(new File([text], `${name}_resume.txt`, { type: "text/plain" }));
+        if (!upload.jobDescription.trim() && answers.jobDescription.trim().length >= MIN_JOB_DESCRIPTION_CHARS) {
+          upload.setJobDescription(answers.jobDescription.trim());
+        }
+        navigate("/upload");
+      } catch (err) {
+        setDownloadError(err.message || "The resume couldn't be prepared. Try again.");
+        setHandingOff(false);
+      }
+    };
 
     return (
       <section>
@@ -220,9 +327,15 @@ export default function CreatePage() {
               Check every bullet, edit anything that isn't quite right, then download.
               {flagged > 0 ? ` ${flagged} bullet${flagged === 1 ? " needs" : "s need"} a fact check.` : ""}
             </p>
+            {anyAdded && (
+              <p className="muted small"><mark className="added">Highlighted words</mark> aren't in what you wrote. Keep them only if they're true.</p>
+            )}
           </div>
           <div className="actions results-actions">
             <DownloadMenu resume={resume} onError={setDownloadError} />
+            <button type="button" className="button" onClick={checkAgainstJob} disabled={handingOff}>
+              {handingOff ? "Preparing…" : "Check against a job"}
+            </button>
             <button type="button" className="button" onClick={() => setResult(null)}>Edit answers</button>
           </div>
         </div>
@@ -244,12 +357,21 @@ export default function CreatePage() {
                       key={`${bulletIndex}-${bullet.text}`}
                       bullet={bullet}
                       entry={source}
+                      sources={sourcesFor(source)}
                       onSave={(next) => changeBullets(entryIndex, (list) => list.map((b, i) => (i === bulletIndex ? next : b)))}
                       onRemove={() => changeBullets(entryIndex, (list) => list.filter((_, i) => i !== bulletIndex))}
                     />
                   ))}
                 </ul>
               )}
+              <div className="bullet-actions entry-actions">
+                <AddBullet entry={source} onAdd={(next) => changeBullets(entryIndex, (list) => [...list, next])} />
+                <button type="button" className="button small" onClick={() => redraft(entryIndex)} disabled={redrafting !== null}
+                  aria-label={`Redraft ${entry.title}`}>
+                  {redrafting === entryIndex ? "Redrafting…" : "Redraft"}
+                </button>
+              </div>
+              {entryErrors[entryIndex] && <p className="field-help error" role="status">{entryErrors[entryIndex]}</p>}
               <details className="issues facts-used">
                 <summary>What you wrote</summary>
                 <ul>{source.facts.map((f) => <li key={f}>{f}</li>)}</ul>

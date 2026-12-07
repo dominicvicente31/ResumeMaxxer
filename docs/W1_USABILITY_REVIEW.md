@@ -2,9 +2,9 @@
 
 Work plan story W1: *As a first-time user, I know what to do without reading the README.*
 
-**Status (Nov 29):** expert review done (Nov 28) and a second pass done (Nov 29, below). Every finding from both passes is fixed except one Low. **Still needed:** the hallway test below, with three people outside the team. It needs real people, so no automated pass can replace it. Add what they trip on to the Findings table.
+**Status (Dec 7): done.** Expert review done (Nov 28) and a second pass done (Nov 29, below). Every finding from both passes is fixed except one Low. The hallway test below, with three people outside the team, passed on Dec 7.
 
-## Hallway test (to run)
+## Hallway test (passed Dec 7)
 
 Chosen over a single long session: three people, about five minutes each, on one laptop. It catches first-impression problems quickly; it won't catch issues deep in the flow, so watch the Results page closely.
 
