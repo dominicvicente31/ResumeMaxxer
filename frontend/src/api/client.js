@@ -221,6 +221,27 @@ export async function exportResume(resume, format = "pdf") {
     alert("Downloads need the backend. Start it with: uvicorn resume_maxxer.api:app --port 8000");
     return;
   }
+  const response = await postExport(resume, format);
+  const url = URL.createObjectURL(await response.blob());
+  const link = Object.assign(document.createElement("a"), { href: url, download: EXPORT_FORMATS[format].file });
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * The resume as plain text, the same text as the .txt download. The Create
+ * page uses it to hand a new resume to the Upload page for a job check (W8).
+ * @returns {Promise<string>}
+ */
+export async function resumeAsText(resume) {
+  if (USING_MOCK) {
+    const entries = [...resume.experience, ...resume.projects];
+    return [resume.contact.name, ...entries.flatMap((e) => [e.title, ...e.bullets.map((b) => `- ${b}`)])].join("\n");
+  }
+  return (await postExport(resume, "txt")).text();
+}
+
+async function postExport(resume, format) {
   let response;
   try {
     response = await fetch(`${API_BASE_URL}/api/export/${format}`, {
@@ -232,10 +253,7 @@ export async function exportResume(resume, format = "pdf") {
     throw new Error(OFFLINE_MESSAGE, { cause: error });
   }
   if (!response.ok) throw new Error("The download couldn't be built. Try again in a minute.");
-  const url = URL.createObjectURL(await response.blob());
-  const link = Object.assign(document.createElement("a"), { href: url, download: EXPORT_FORMATS[format].file });
-  link.click();
-  URL.revokeObjectURL(url);
+  return response;
 }
 
 /**

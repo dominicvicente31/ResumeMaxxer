@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test src/review/bulletReview.test.js",
     "e2e": "node e2e/walkthrough.mjs",
     "demo:check": "node e2e/demo.mjs"
   },

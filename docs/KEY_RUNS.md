@@ -10,7 +10,7 @@ One page for whoever has a working key (copy `.env.example` to `.env`, put the k
 | 4 | L7 | `python -m evaluation.alignment_checks stability` | about $0.35 | The printed report (the whole JSON) |
 | 5 | L5 | `python -m evaluation.advice_review make --results evaluation/e2b/results_e2b.csv` | about $0.10 | `evaluation/ratings/advice/advice_pack.json` and the two `advice_rater_*.csv` sheets |
 | 6 | L6 | `RESUME_MAXXER_MODEL=<cheaper model> python -m evaluation.run_eval --out evaluation/e2c/results_e2c.csv`, then `python -m evaluation.compare_runs evaluation/e2b/results_e2b.csv evaluation/e2c/results_e2c.csv` | depends on the model | The comparison output and the files in `evaluation/e2c/` |
-| 7 | B8 | From `frontend/`: `E2E_EXPECT_KEY=1 npm run e2e`, then `npm run demo:check` | $0.08 | Pass/fail lines |
+| 7 | B8 | From `frontend/`: `E2E_EXPECT_KEY=1 npm run e2e`, then `npm run demo:check` | $0.08 | Done Dec 7: 63/63 and 9/9 |
 
 Notes:
 - Run step 3 once for now. The final locked run (E5, E6) comes after the last prompt change, and a repeat of it shows the numbers hold.
