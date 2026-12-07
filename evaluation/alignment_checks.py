@@ -40,6 +40,7 @@ def _grade(resume_text: str, job: str) -> int:
 
 
 def stability(cases: int, runs: int) -> dict:
+    """Grade the same resume/job pairs several times and report how far the scores spread."""
     paths = sorted(SYNTHETIC_DIR.glob("*.json"))[:cases]
     report = {"provider": llm.provider(), "runs": runs, "cases": {}}
     for path in paths:
@@ -63,6 +64,7 @@ CUTS = (25, 50, 100, 200)
 
 
 def length(postings_dir: Path | None) -> dict:
+    """Grade one resume against job descriptions cut to 25/50/100/200 characters."""
     postings = sorted(postings_dir.glob("*.txt"))[:10] if postings_dir and postings_dir.exists() else []
     if postings:
         jobs = [p.read_text(encoding="utf-8", errors="replace") for p in postings]

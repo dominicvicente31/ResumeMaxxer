@@ -24,6 +24,7 @@ from resume_maxxer import similarity
 
 
 def pair_scores() -> tuple[list[float], list[float]]:
+    """Wording-overlap scores for each resume with its own job (matched) and every other job (mismatched)."""
     cases = [load_case(path) for path in sorted(SYNTHETIC_DIR.glob("*.json"))]
     matched, mismatched = [], []
     for i, (_, resume) in enumerate(cases):

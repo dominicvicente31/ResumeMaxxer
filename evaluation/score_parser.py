@@ -29,6 +29,7 @@ def _entries(resume: Resume, section: str) -> list[tuple]:
 
 
 def compare(found: Resume, expected: Resume) -> dict[str, bool]:
+    """Which fields the parser got right, compared with a hand-written answer file."""
     checks = {
         "name": found.contact.name == expected.contact.name,
         "email": found.contact.email == expected.contact.email,

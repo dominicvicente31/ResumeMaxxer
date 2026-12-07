@@ -46,6 +46,7 @@ def _means(results_csv: Path) -> dict:
 
 
 def summarize(results_csv: Path) -> dict:
+    """Model, token use, cost and metric means for one run, from its CSV and manifest."""
     manifest = _manifest(results_csv)
     usage = manifest.get("usage", {})
     cost = usage.get("estimatedCostUsd")
@@ -64,6 +65,7 @@ def summarize(results_csv: Path) -> dict:
 
 
 def compare(first: Path, second: Path) -> dict:
+    """Two runs side by side: metric differences (second minus first) and cost ratio."""
     a, b = summarize(first), summarize(second)
     differences = {
         metric: (b["means"][metric] - a["means"][metric])

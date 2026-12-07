@@ -49,14 +49,17 @@ MANIFEST_PATH = Path(__file__).parent / "run_manifest.json"
 
 
 def alignment(resume: Resume, job_description: str) -> int:
+    """Model-graded alignment of a resume with the job, 0-100 or -1."""
     return llm.score_alignment(resume.to_text(), job_description)["score"]
 
 
 def relevance(resume: Resume, job_description: str) -> float:
+    """TF-IDF wording overlap of a resume with the job, 0 to 1."""
     return similarity.match_score(resume.to_text(), job_description)
 
 
 def factual_accuracy(resume: Resume) -> float:
+    """Share of rewritten bullets the rule-based fact guard finds supported by the facts."""
     entries = resume.experience + resume.projects
     bullets = sum(len(entry.bullets) for entry in entries)
     if not bullets:
@@ -70,6 +73,7 @@ def factual_accuracy(resume: Resume) -> float:
 
 
 def load_case(path: Path) -> tuple[str, Resume]:
+    """Job description and resume from one synthetic case file; rejects a too-short job."""
     case = json.loads(path.read_text(encoding="utf-8"))
     job_description = case["job_description"]
     if problem := llm.job_description_problem(job_description):
@@ -94,6 +98,7 @@ AFTER_RESUMES: dict[str, dict] = {}  # case -> "after" Resume.to_dict(), saved n
 
 
 def evaluate_case(path: Path) -> dict:
+    """Score one case before and after the rewrite on every metric; one CSV row."""
     job_description, before = load_case(path)
     after, errors = draft_after(before, job_description)
     AFTER_RESUMES[path.stem] = after.to_dict()

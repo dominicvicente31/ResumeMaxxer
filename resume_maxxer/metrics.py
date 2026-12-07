@@ -53,6 +53,7 @@ CHECK_COUNT = 5
 
 
 def bullet_clarity(bullet: str) -> float:
+    """Share of the five clarity checks a bullet passes, 0 to 1."""
     return 1 - len(bullet_issues(bullet)) / CHECK_COUNT
 
 

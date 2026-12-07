@@ -31,6 +31,7 @@ from resume_maxxer import similarity
 
 
 def untrained_score(resume_text: str, job_text: str) -> float:
+    """Cosine similarity with a vectorizer fitted on just this resume and job (the baseline)."""
     try:
         matrix = similarity.build_vectorizer().fit_transform([resume_text, job_text])
     except ValueError:
@@ -39,6 +40,7 @@ def untrained_score(resume_text: str, job_text: str) -> float:
 
 
 def trained_score(vectorizer, resume_text: str, job_text: str) -> float:
+    """Cosine similarity with the vectorizer trained on job postings."""
     try:
         matrix = vectorizer.transform([resume_text, job_text])
     except ValueError:
@@ -47,6 +49,7 @@ def trained_score(vectorizer, resume_text: str, job_text: str) -> float:
 
 
 def compare(vectorizer) -> dict:
+    """Matched vs. mismatched scores on the synthetic cases, untrained and trained."""
     cases = [(path.stem, *load_case(path)) for path in sorted(SYNTHETIC_DIR.glob("*.json"))]
     texts = [(name, resume.to_text(), job) for name, job, resume in cases]
     scorers = {

@@ -82,6 +82,7 @@ def _write(path: Path, header: list[str], rows: list[list]) -> None:
 
 
 def make(results_csv: Path | None, count: int, advice_dir: Path = ADVICE_DIR) -> dict:
+    """Get real-model advice for a few drafts and write the advice pack and one blank sheet per rater."""
     provider = llm.provider()
     if provider != "anthropic":
         raise SystemExit(

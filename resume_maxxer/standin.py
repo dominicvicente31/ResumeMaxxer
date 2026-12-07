@@ -37,6 +37,7 @@ _lock = threading.Lock()
 
 
 def request_key(prompt: str, system: str, schema: dict | None) -> str:
+    """Short stable hash of a model request, used to look up its pre-written reply."""
     payload = json.dumps([system, prompt, schema], sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 

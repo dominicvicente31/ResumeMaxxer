@@ -134,6 +134,7 @@ def fetch_page(hiring_path: str, page: int, key: str, email: str) -> dict:
 
 
 def write(postings: dict[str, str], counts: dict, directory: Path = POSTINGS_DIR) -> Path:
+    """Save each posting as a .txt file plus a manifest recording the source, terms and counts."""
     directory.mkdir(parents=True, exist_ok=True)
     for stem, text in postings.items():
         (directory / f"{stem}.txt").write_text(text + "\n", encoding="utf-8")

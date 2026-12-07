@@ -20,11 +20,13 @@ MIN_POSTINGS = 20  # below this the IDF weights are not worth trusting
 
 
 def load_postings(directory: Path = POSTINGS_DIR) -> list[str]:
+    """Read every non-empty .txt job posting in the folder."""
     texts = [path.read_text(encoding="utf-8", errors="replace") for path in sorted(directory.glob("*.txt"))]
     return [text for text in texts if text.strip()]
 
 
 def train(postings: list[str], output_path: Path = similarity.MODEL_PATH) -> Path:
+    """Fit the TF-IDF vectorizer on the postings and save it with joblib."""
     # sublinear_tf: a word repeated ten times in a posting is not ten times as important.
     # min_df=2: ignore words that appear in only one posting (typos, company names).
     vectorizer = similarity.build_vectorizer(sublinear_tf=True, min_df=2)

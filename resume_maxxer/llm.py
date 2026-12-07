@@ -161,6 +161,7 @@ def provider() -> str:
 
 
 def is_configured() -> bool:
+    """True when model calls go somewhere (the Claude API or the stand-in), not passed through."""
     return provider() != "none"
 
 
@@ -456,6 +457,7 @@ def job_description_problem(job_description: str) -> str | None:
 
 
 def alignment_band(score: int) -> str | None:
+    """Weak / Fair / Strong label for a 0-100 alignment grade, or None when it couldn't be graded."""
     if score == UNSCORABLE:
         return None
     for upper_bound, label in ALIGNMENT_BANDS:

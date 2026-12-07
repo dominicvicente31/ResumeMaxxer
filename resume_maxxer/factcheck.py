@@ -46,6 +46,7 @@ def _looks_named(term: str, is_first_word: bool) -> bool:
 
 
 def judge_enabled() -> bool:
+    """True when RESUME_MAXXER_JUDGE=1 turns on the model-based claim check (L4)."""
     return os.environ.get("RESUME_MAXXER_JUDGE", "").strip() == "1"
 
 
