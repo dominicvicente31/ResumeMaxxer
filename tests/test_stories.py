@@ -13,7 +13,7 @@ from resume_maxxer import evaluate as evaluate_module
 from resume_maxxer import factcheck, llm, parser, pdf_export, similarity, standin
 from resume_maxxer.models import Entry, Resume, Section
 
-JOB = "Data analyst intern. Write SQL queries, build Tableau dashboards, and present findings to managers."
+JOB = "Data analyst intern. Write SQL queries, build Tableau dashboards, and present findings to managers every week."
 RESUME_TEXT = """Sam Rivera
 sam@example.edu
 

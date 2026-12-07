@@ -25,7 +25,7 @@ Data analyst intern. Write SQL queries, build Tableau dashboards, clean spreadsh
 | 1 | Welcome page, then Get started. | Who it's for: students turning coursework and early jobs into a resume for a specific posting. |
 | 2 | On Upload, point at the privacy notice, click Got it. | The resume goes to the Claude API for grading and rewrites; the server keeps nothing, and history stays on this device. |
 | 3 | Saved jobs, Add example job descriptions, then Use on "Data analyst intern (demo)". | Every posting you evaluate against is saved here, so you can check one resume against several jobs. |
-| 4 | Back on Upload, drop in the resume and show the preview. | Accepts .docx, .pdf and .txt, including two-column PDFs. Point at the character counter: grading needs a real posting, at least 50 characters. |
+| 4 | Back on Upload, drop in the resume and show the preview. | Accepts .docx, .pdf and .txt, including two-column PDFs. Point at the character counter: grading needs a real posting, at least 100 characters. |
 | 5 | Evaluate, and show the progress bar. | Each step is one model call: alignment, advice, splitting the resume, one rewrite per entry. |
 | 6 | Results: the alignment grade and its summary. | 0 to 100 on keyword coverage, evidence and fit. The keyword chips show what is matched and what is missing. |
 | 7 | Scroll to Review your bullets. Show one rewrite next to its original; use Edit to add a number that isn't in the original. Then Use rewrite to undo it. | The fact guard flags numbers and names the student never gave us. Be honest here: it doesn't catch claims made in plain words (see `evaluation/e2/README.md`), which is why every change is the student's choice. |

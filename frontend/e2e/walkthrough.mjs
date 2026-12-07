@@ -476,11 +476,11 @@ await check("Edit a prompt's title", async () => {
   await page.getByRole("button", { name: "Save changes" }).click();
   await page.getByRole("heading", { name: /Data analyst intern \(Acme\)/ }).waitFor();
 });
-await check("New job description: Save disabled under 50 characters, works above", async () => {
+await check("New job description: Save disabled under 100 characters, works above", async () => {
   await page.getByRole("button", { name: "New job description" }).click();
   await page.getByLabel("Job description", { exact: true }).fill("Too short");
   expect(await page.getByRole("button", { name: "Save", exact: true }).isDisabled(), "save should be disabled");
-  await page.getByLabel("Job description", { exact: true }).fill("Frontend intern. Build React components, write unit tests, and review pull requests weekly.");
+  await page.getByLabel("Job description", { exact: true }).fill("Frontend intern. Build React components, write unit tests, and review pull requests weekly with the web team.");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.getByText("Saved.").waitFor();
 });

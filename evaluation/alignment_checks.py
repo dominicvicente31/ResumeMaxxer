@@ -1,4 +1,4 @@
-"""L7 and M7: is the alignment grade stable, and is 50 characters the right minimum?
+"""L7 and M7: is the alignment grade stable, and is the job-description minimum right (50 until Dec 6, now 100)?
 
 Run from the repo root (both need an API key; stand-in mode only tests the
 plumbing, since recorded replies never vary):

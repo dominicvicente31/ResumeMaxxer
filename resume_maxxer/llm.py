@@ -417,7 +417,9 @@ def structure_resume(resume_text: str) -> dict:
 
 # --- alignment grading ---------------------------------------------------
 
-MIN_JOB_DESCRIPTION_CHARS = 50
+# 100, not 50: with real-model cuts of 10 jobs, 7 of 10 could not be graded at 50 characters
+# and all 10 could at 100 (docs/WORK_PLAN.md, M7). Re-check on real postings after M1.
+MIN_JOB_DESCRIPTION_CHARS = 100
 UNSCORABLE = -1
 # (upper bound, label) on the 0-100 alignment score; at or above the last bound is TOP.
 ALIGNMENT_BANDS = [(40, "Weak"), (70, "Fair")]

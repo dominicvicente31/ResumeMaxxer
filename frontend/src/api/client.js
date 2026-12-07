@@ -21,7 +21,7 @@ export const USING_MOCK = !API_BASE_URL;
 
 export const SUPPORTED_EXTENSIONS = ["docx", "pdf", "txt"];
 export const MAX_FILE_BYTES = 5 * 1024 ** 3; // 5 GB, matches MAX_UPLOAD_BYTES in api.py
-export const MIN_JOB_DESCRIPTION_CHARS = 50; // matches llm.MIN_JOB_DESCRIPTION_CHARS
+export const MIN_JOB_DESCRIPTION_CHARS = 100; // matches llm.MIN_JOB_DESCRIPTION_CHARS
 export const UNSCORABLE = -1; // alignment score when the model can't grade
 
 export function fileExtension(file) {
@@ -87,7 +87,7 @@ async function request(path, options = {}) {
  * @returns {Promise<{ llmConfigured: boolean, model: string, maxSubmissions: number, minJobDescriptionChars: number }>}
  */
 export async function getStatus() {
-  if (USING_MOCK) return { llmConfigured: false, model: "mock", maxSubmissions: 30, minJobDescriptionChars: 50 };
+  if (USING_MOCK) return { llmConfigured: false, model: "mock", maxSubmissions: 30, minJobDescriptionChars: 100 };
   return request("/api/status");
 }
 

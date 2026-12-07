@@ -29,7 +29,7 @@ Student Assistant, University Library
 SKILLS
 SQL, Excel
 """
-JOB = "Data analyst intern. Write SQL queries, build Tableau dashboards, and present findings to managers."
+JOB = "Data analyst intern. Write SQL queries, build Tableau dashboards, and present findings to managers every week."
 
 
 def main() -> int:
