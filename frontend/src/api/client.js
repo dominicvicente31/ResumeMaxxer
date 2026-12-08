@@ -196,18 +196,25 @@ export const EXPORT_FORMATS = {
   txt: { label: "Plain text (.txt)", file: "resume.txt" },
 };
 
+/** Looks for the PDF and Word downloads (T7); plain text has none. */
+export const EXPORT_TEMPLATES = {
+  classic: { label: "Classic", hint: "Centered header, ruled headings" },
+  modern: { label: "Modern", hint: "Left-aligned, blue headings" },
+};
+
 /**
  * Download the resume with the student's per-bullet choices.
  * @param {import("../history/historyStore").Submission} submission
  * @param {"pdf"|"docx"|"txt"} format
+ * @param {"classic"|"modern"} [template]
  */
-export async function downloadResume(submission, format = "pdf") {
+export async function downloadResume(submission, format = "pdf", template = "classic") {
   if (USING_MOCK) {
     alert("Downloads need the backend. Start it with: uvicorn resume_maxxer.api:app --port 8000");
     return;
   }
   if (!submission.revisedResume) throw new Error("This submission has no rewritten resume to download.");
-  await exportResume(finalResume(submission), format); // uses the student's per-bullet choices
+  await exportResume(finalResume(submission), format, template); // uses the student's per-bullet choices
 }
 
 /**
@@ -215,13 +222,14 @@ export async function downloadResume(submission, format = "pdf") {
  * Used for evaluated resumes above and for resumes built on the Create page (W8).
  * @param {object} resume
  * @param {"pdf"|"docx"|"txt"} format
+ * @param {"classic"|"modern"} [template]
  */
-export async function exportResume(resume, format = "pdf") {
+export async function exportResume(resume, format = "pdf", template = "classic") {
   if (USING_MOCK) {
     alert("Downloads need the backend. Start it with: uvicorn resume_maxxer.api:app --port 8000");
     return;
   }
-  const response = await postExport(resume, format);
+  const response = await postExport(resume, format, template);
   const url = URL.createObjectURL(await response.blob());
   const link = Object.assign(document.createElement("a"), { href: url, download: EXPORT_FORMATS[format].file });
   link.click();
@@ -241,13 +249,13 @@ export async function resumeAsText(resume) {
   return (await postExport(resume, "txt")).text();
 }
 
-async function postExport(resume, format) {
+async function postExport(resume, format, template = "classic") {
   let response;
   try {
     response = await fetch(`${API_BASE_URL}/api/export/${format}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ resume }),
+      body: JSON.stringify({ resume, template }),
     });
   } catch (error) {
     throw new Error(OFFLINE_MESSAGE, { cause: error });

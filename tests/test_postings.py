@@ -92,3 +92,63 @@ def test_compare_tfidf_scores_the_synthetic_cases_both_ways(tmp_path):
 def test_compare_tfidf_needs_a_trained_model(tmp_path):
     with pytest.raises(SystemExit):
         compare_tfidf.main(["--model", str(tmp_path / "missing.joblib")])
+
+
+# --- The Muse (M1, second source) ----------------------------------------
+
+MUSE_BODY = "<p>Join our analytics team as an intern.</p><ul><li>Write SQL queries</li><li>Build dashboards</li></ul>" * 5
+
+
+def muse_job(job_id=101, name="Data Analyst Intern", contents=MUSE_BODY, company="Example Co"):
+    return {
+        "id": job_id,
+        "name": name,
+        "contents": contents,
+        "company": {"id": 7, "name": company},
+        "levels": [{"name": "Internship", "short_name": "internship"}],
+        "categories": [{"name": "Data and Analytics"}],
+        "locations": [{"name": "Remote"}],
+        "refs": {"landing_page": f"https://www.themuse.com/jobs/example/{job_id}"},
+    }
+
+
+def test_muse_posting_text_is_plain_text_with_header():
+    text = fetch_postings.muse_posting_text(muse_job())
+    assert text.startswith("Data Analyst Intern\n\nExample Co\n\nInternship\n\nData and Analytics")
+    assert "Write SQL queries" in text and "<li>" not in text
+
+
+def test_collect_muse_skips_short_and_duplicates_and_keeps_links():
+    pages = [{"page": 0, "page_count": 1, "results": [
+        muse_job(1), muse_job(2), muse_job(3, name="Tiny", contents="short"),
+        muse_job(4, name="Marketing Coordinator"),
+    ]}]
+    postings, counts, links = fetch_postings.collect_muse(pages, target=10)
+    assert sorted(postings) == ["muse_1", "muse_4"]
+    assert counts == {"results": 4, "too_short": 1, "duplicate": 1, "kept": 2}
+    assert links["muse_4"].endswith("/4")
+
+
+def test_write_muse_uses_its_own_manifest(tmp_path):
+    postings, counts, links = fetch_postings.collect_muse([{"results": [muse_job(1)]}], 10)
+    path = fetch_postings.write(postings, counts, tmp_path, source="muse", links=links)
+    assert path.name == "_manifest_muse.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert "themuse.com" in manifest["source"] and manifest["levels"] == ["Entry Level", "Internship"]
+    assert manifest["links"]["muse_1"].startswith("https://")
+    assert len(train.load_postings(tmp_path)) == 1
+
+
+def test_muse_main_saves_pages_without_a_network(tmp_path, monkeypatch):
+    pages = {0: {"page_count": 2, "results": [muse_job(1)]}, 1: {"page_count": 2, "results": [muse_job(2, name="Other")]}}
+    monkeypatch.setattr(fetch_postings, "fetch_muse_page", lambda page, key="": pages[page])
+    fetch_postings.main(["--source", "muse", "--out", str(tmp_path)])
+    assert sorted(p.name for p in tmp_path.glob("*.txt")) == ["muse_1.txt", "muse_2.txt"]
+
+
+def test_muse_main_exits_cleanly_when_refused(tmp_path, monkeypatch):
+    def refuse(page, key=""):
+        raise OSError("HTTP Error 403: Forbidden")
+    monkeypatch.setattr(fetch_postings, "fetch_muse_page", refuse)
+    with pytest.raises(SystemExit):
+        fetch_postings.main(["--source", "muse", "--out", str(tmp_path)])

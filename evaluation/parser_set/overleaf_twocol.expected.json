@@ -1,0 +1,53 @@
+{
+  "contact": {
+    "name": "Sofia Martinez",
+    "email": "sofia.m.demo@example.com",
+    "phone": "305-555-0164",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Bayside University",
+      "degree": "B.A. Communication",
+      "dates": "May 2026",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Social Media Intern",
+      "organization": "Coral Arts Center",
+      "dates": "Jan 2025 - May 2025",
+      "facts": [
+        "Posted event photos to Instagram three times a week",
+        "Drafted captions for the spring gallery show"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Barista",
+      "organization": "Palm Street Coffee",
+      "dates": "Aug 2023 - Dec 2024",
+      "facts": [
+        "Opened the store on weekends",
+        "Kept the pastry case stocked"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "Canva",
+    "Instagram",
+    "Copywriting",
+    "Spanish"
+  ],
+  "other_sections": [
+    {
+      "heading": "Activities",
+      "lines": [
+        "Student newspaper, staff writer"
+      ]
+    }
+  ]
+}

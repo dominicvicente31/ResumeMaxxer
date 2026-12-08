@@ -300,6 +300,26 @@ await check("W7: the format menu works from the keyboard and closes when Tab lea
   await page.keyboard.press("Tab");
   await page.getByRole("menu").waitFor({ state: "detached", timeout: 2000 });
 });
+await check("T7: choosing the Modern look sends it with the download and is remembered", async () => {
+  const toggle = page.getByRole("button", { name: "More download formats" });
+  await toggle.click();
+  const modern = page.getByRole("menuitemradio", { name: /Modern/ });
+  expect((await page.getByRole("menuitemradio", { name: /Classic/ }).getAttribute("aria-checked")) === "true", "Classic should be the default");
+  await modern.click();
+  expect((await modern.getAttribute("aria-checked")) === "true", "Modern not checked after choosing it");
+  await page.keyboard.press("Escape");
+  const [request, download] = await Promise.all([
+    page.waitForRequest((r) => r.url().endsWith("/api/export/pdf")),
+    page.waitForEvent("download", { timeout: 15000 }),
+    page.getByRole("button", { name: "Download PDF" }).click(),
+  ]);
+  expect(JSON.parse(request.postData()).template === "modern", "template not sent");
+  expect(download.suggestedFilename() === "resume.pdf", "wrong file name");
+  expect(await page.evaluate(() => localStorage.getItem("resume-maxxer.template")) === "modern", "choice not remembered");
+  await toggle.click();
+  await page.getByRole("menuitemradio", { name: /Classic/ }).click(); // back to the default for the checks below
+  await page.keyboard.press("Escape");
+});
 
 // --- W2 / W3: review each bullet ----------------------------------------
 const EDITED = "Organized 1,200 circulation records for the University Library";

@@ -1,0 +1,49 @@
+{
+  "contact": {
+    "name": "Marcus Lee",
+    "email": "marcus.lee.demo@example.edu",
+    "phone": "617-555-0155",
+    "links": [
+      "marcuslee-demo.dev"
+    ]
+  },
+  "education": [
+    {
+      "school": "Northgate Institute of Technology",
+      "degree": "B.S. Mechanical Engineering",
+      "dates": "MAY 2026",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Manufacturing Intern",
+      "organization": "Apex Pumps",
+      "dates": "MAY 2025 - AUG 2025",
+      "facts": [
+        "Measured pump housings with calipers and logged results",
+        "Updated two SolidWorks drawings after design changes"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "Solar Car Team",
+      "organization": "Northgate Racing Club",
+      "dates": "SEP 2023 - PRESENT",
+      "facts": [
+        "Designed a battery box bracket in SolidWorks",
+        "Machined aluminum parts on a manual mill"
+      ],
+      "bullets": []
+    }
+  ],
+  "skills": [
+    "SolidWorks",
+    "MATLAB",
+    "3D printing",
+    "GD&T"
+  ],
+  "other_sections": []
+}

@@ -1,0 +1,53 @@
+{
+  "contact": {
+    "name": "Elena Petrova",
+    "email": "elena.petrova.demo@example.com",
+    "phone": "(206) 555-0123",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Cascade State University",
+      "degree": "B.S. Biology",
+      "dates": "JUNE 2027",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Lab Assistant",
+      "organization": "Cascade State Biology Department",
+      "dates": "SEPTEMBER 2025 - PRESENT",
+      "facts": [
+        "Prepared agar plates for three microbiology sections",
+        "Logged freezer temperatures every morning"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Camp Counselor",
+      "organization": "Evergreen Day Camp",
+      "dates": "JUNE 2024 - AUGUST 2024",
+      "facts": [
+        "Led nature walks for groups of 12 children",
+        "Wrote daily activity notes for parents"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "Pipetting",
+    "Microscopy",
+    "Excel",
+    "R"
+  ],
+  "other_sections": [
+    {
+      "heading": "Certifications",
+      "lines": [
+        "CPR and First Aid, American Heart Association, 2024"
+      ]
+    }
+  ]
+}

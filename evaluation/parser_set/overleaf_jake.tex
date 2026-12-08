@@ -1,0 +1,37 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tabularx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\rsection}[1]{\vspace{6pt}{\large\scshape #1}\\[-6pt]\rule{\linewidth}{0.4pt}\vspace{2pt}}
+\begin{document}
+\begin{center}{\Huge\scshape Aiden Brooks}\\[4pt]
+aiden.brooks.demo@example.edu $|$ 512-555-0118 $|$ github.com/aidenbrooks-demo\end{center}
+\rsection{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}\textbf{Hill Country University} & Austin, TX\\
+\textit{B.S. Computer Engineering} & \textit{Aug 2023 - May 2027}\end{tabularx}
+\rsection{Experience}
+\begin{tabularx}{\linewidth}{@{}X r@{}}\textbf{Pinecrest Logistics} & Austin, TX\\
+\textit{Software Engineering Intern} & \textit{May 2025 - Aug 2025}\end{tabularx}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Added unit tests to a Python shipping-rate service
+\item Fixed date bugs in a nightly report job
+\end{itemize}
+\begin{tabularx}{\linewidth}{@{}X r@{}}\textbf{Hill Country University} & Austin, TX\\
+\textit{Teaching Assistant} & \textit{Jan 2025 - May 2025}\end{tabularx}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Graded C programming labs for 40 students
+\item Held weekly office hours
+\end{itemize}
+\rsection{Projects}
+\textbf{Smart Plant Monitor} $|$ \textit{Embedded Systems class} \hfill Fall 2024
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Read soil moisture with an Arduino sensor
+\item Sent readings to a phone over Bluetooth
+\end{itemize}
+\rsection{Technical Skills}
+\textbf{Languages}: C, C++, Python\\
+\textbf{Tools}: Linux, Arduino
+\end{document}
