@@ -24,3 +24,4 @@ evaluation/ratings/
 evaluation/*_resumes.json
 !evaluation/standin/*_resumes.json
 !evaluation/e2/*_resumes.json
+evaluation/ats_results.csv

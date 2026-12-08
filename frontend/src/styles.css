@@ -396,7 +396,7 @@ input[type="radio"] { accent-color: var(--accent); }
 
 /* --- Download split button --- */
 .split-button { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; }
-.split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 1rem; }
+.split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 1rem; white-space: nowrap; }
 .split-toggle {
   margin-left: -0.5rem; padding-inline: 0.75rem 0.9rem;
   border-top-left-radius: 0; border-bottom-left-radius: 0;
@@ -405,7 +405,7 @@ input[type="radio"] { accent-color: var(--accent); }
 }
 .split-menu {
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 5;
-  min-width: 200px; padding: 0.35rem;
+  min-width: 250px; padding: 0.35rem;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: 0 12px 32px rgba(25, 25, 25, 0.14);
   display: grid;
@@ -415,6 +415,12 @@ input[type="radio"] { accent-color: var(--accent); }
   background: transparent; border: 0; border-radius: 8px; padding: 0.55rem 0.75rem; cursor: pointer;
 }
 .split-item:hover, .split-item:focus-visible { background: var(--panel); outline: none; }
+.split-group { display: grid; margin-top: 0.3rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+.split-label { font-size: 0.8rem; color: var(--muted, #6b6b6b); padding: 0.2rem 0.75rem 0.3rem; }
+.split-radio { display: flex; gap: 0.6rem; align-items: flex-start; }
+.split-check { color: var(--accent); line-height: 1.45; }
+.split-hint { display: block; font-size: 0.8rem; color: var(--muted, #6b6b6b); }
+.split-note { font-weight: 400; opacity: 0.8; }
 .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 640px) { .split-menu { right: auto; left: 0; } }
 

@@ -161,29 +161,34 @@ def _stream_evaluation(text: str, job_description: str, result) -> Iterator[str]
 
 class ExportRequest(BaseModel):
     resume: dict
+    template: str = pdf_export.DEFAULT_TEMPLATE  # "classic" or "modern" (T7); plain text ignores it
 
 
 EXPORTS = {
-    # format: (builder, media type, file name)
-    "pdf": (lambda r: pdf_export.build_pdf(r), "application/pdf", "resume.pdf"),
-    "docx": (lambda r: docx_export.build_docx(r), DOCX_MIME, "resume.docx"),
-    "txt": (lambda r: pdf_export.build_text(r).encode("utf-8"), "text/plain; charset=utf-8", "resume.txt"),
+    # format: (builder(resume, template), media type, file name)
+    "pdf": (pdf_export.build_pdf, "application/pdf", "resume.pdf"),
+    "docx": (docx_export.build_docx, DOCX_MIME, "resume.docx"),
+    "txt": (lambda r, _template: pdf_export.build_text(r).encode("utf-8"), "text/plain; charset=utf-8", "resume.txt"),
 }
 
 
 @app.post("/api/export/{fmt}")
 def export_resume(fmt: str, request: ExportRequest) -> Response:
     """Turn a resume (revisedResume with the student's choices, built in the
-    browser) into a .pdf, .docx, or .txt download."""
+    browser) into a .pdf, .docx, or .txt download, in the chosen template."""
     if fmt not in EXPORTS:
         raise HTTPException(404, f"Unknown format: {fmt}. Use pdf, docx, or txt.")
     try:
         resume = Resume.from_dict(request.resume)
     except (TypeError, AttributeError) as error:
         raise HTTPException(400, "That resume data is not in the expected format.") from error
+    try:
+        template = pdf_export.check_template(request.template)
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
     build, media_type, filename = EXPORTS[fmt]
     return Response(
-        build(resume),
+        build(resume, template),
         media_type=media_type,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
