@@ -10,6 +10,7 @@ import {
   setPrimary,
 } from "../history/historyStore.js";
 import { clearAllData } from "../privacy.js";
+import Arrow from "../components/Arrow.jsx";
 
 const KEEP_OPTIONS = [0, 1, 3, 5, 10, 20];
 
@@ -103,7 +104,7 @@ export default function HistoryPage() {
             <p className="muted">Saved {new Date(primary.createdAt).toLocaleString()}. Choose "Use my primary resume" on the upload page to check it against a new job.</p>
           </div>
           <div className="actions">
-            <Link to="/upload" className="button primary">Check against a new job</Link>
+            <Link to="/upload" className="button primary cta">Check against a new job <Arrow /></Link>
             <button className="button" onClick={() => run(clearPrimary, "Primary resume unset.")}>Unset primary</button>
           </div>
         </div>

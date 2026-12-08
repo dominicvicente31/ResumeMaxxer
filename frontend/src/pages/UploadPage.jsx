@@ -12,6 +12,7 @@ import {
 import { getPrimary } from "../history/historyStore.js";
 import { useUpload } from "../context/UploadContext.jsx";
 import { acknowledgePrivacy, hasAcknowledgedPrivacy } from "../privacy.js";
+import Arrow from "../components/Arrow.jsx";
 
 export default function UploadPage() {
   const navigate = useNavigate();
@@ -188,7 +189,7 @@ export default function UploadPage() {
         )}
 
         <div className="actions">
-          <button type="submit" className="button primary" disabled={!ready} aria-describedby="evaluate-help">Evaluate resume</button>
+          <button type="submit" className="button primary cta" disabled={!ready} aria-describedby="evaluate-help">Evaluate resume <Arrow /></button>
           {!ready && missing.length > 0 ? (
             <span id="evaluate-help" className="field-help">
               To continue, {missing.length > 2 ? `${missing.slice(0, -1).join(", ")}, and ${missing.at(-1)}` : missing.join(" and ")}.
