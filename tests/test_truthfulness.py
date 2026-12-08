@@ -90,3 +90,40 @@ def test_key_runs_plan_and_refusal(tmp_path, no_llm, capsys):
     assert llm.provider() == "none"
     with pytest.raises(SystemExit):
         key_runs.main(["--out", str(tmp_path)])
+
+
+def test_review_page_make_and_import(tmp_path, monkeypatch, no_llm):
+    """The L2/E3/T4 review page: built from the sheets, and its download recorded back."""
+    from evaluation import review_page
+
+    claims_dir, ratings = tmp_path / "claims", tmp_path / "ratings"
+    ratings.mkdir()
+    resumes = tmp_path / "resumes.json"
+    resumes.write_text(json.dumps({"c": {"experience": [{"title": "Tutor", "organization": "Center", "facts": ["helped students"],
+                                                        "bullets": ["Helped students", "Helped students to raise grades"]}]}}), encoding="utf-8")
+    claim_review.make(resumes, out=claims_dir)
+    with (ratings / "clarity_rater_a.csv").open("w", newline="", encoding="utf-8") as f:
+        f.write("item,case,bullet,clarity_1_to_5\n1,c,Helped students,\n2,c,built a site,\n3,c,Led a team,\n")
+    with (ratings / "key_clarity.csv").open("w", newline="", encoding="utf-8") as f:
+        f.write("item,case,kind,bullet,metric\n1,c,rewritten,Helped students,0.6\n2,c,original,built a site,0.4\n3,c,rewritten,Led a team,0.8\n")
+    prefill = tmp_path / "prefill.json"
+    prefill.write_text(json.dumps({"l2": {"1": {"verdict": "ok", "note": ""}, "2": {"verdict": "ok", "note": ""}},
+                                   "e3": {"1": {"score": 3, "note": ""}, "2": {"score": 2, "note": ""}, "3": {"score": 4, "note": ""}}}), encoding="utf-8")
+    for name, value in {"PREFILL": prefill, "PAGE": ratings / "review.html", "CLARITY_SHEET": ratings / "clarity_rater_a.csv",
+                        "CLARITY_KEY": ratings / "key_clarity.csv", "REVIEWS": tmp_path / "reviews", "RENDERS": tmp_path / "none"}.items():
+        monkeypatch.setattr(review_page, name, value)
+    monkeypatch.setattr(claim_review, "CLAIMS_DIR", claims_dir)
+
+    page = review_page.make().read_text(encoding="utf-8")
+    assert "Helped students to raise grades" in page and "__DATA__" not in page
+
+    results = tmp_path / "review_results.json"
+    results.write_text(json.dumps({"reviewer": "R", "date": "2026-12-08", "answered": {"l2": 2, "e3": 3},
+                                   "l2": {"1": {"verdict": "ok", "note": ""}, "2": {"verdict": "invented", "note": "raise grades"}},
+                                   "e3": {"1": {"score": 3}, "2": {"score": 1}, "3": {"score": 5}},
+                                   "t4": {"signoff": "yes", "fixes": ""}}), encoding="utf-8")
+    report = review_page.import_results(results)
+    assert report["l2"]["verdicts"]["invented"] == 1 and report["l2"]["changed_from_claude"] == 1
+    assert report["l2"]["checks"]["added_words"]["caught_invented"] == "1/1"
+    assert report["e3"]["changed_from_claude"] == 2 and report["e3"]["human_mean_original"] == 1
+    assert report["t4"]["signoff"] == "yes" and (tmp_path / "reviews" / "review_report.json").exists()

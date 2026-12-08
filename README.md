@@ -139,7 +139,7 @@ Each entry keeps the user's original wording in `facts` and the resume wording i
 | **Fact flag** (yellow) | A number, tool or name in a bullet that isn't in what you wrote | Keep it only if it's true; otherwise use your original or edit |
 | **Highlighted words** (Create page, green) | Words the model added beyond your answers | Same rule: keep them only if they're true |
 
-![Create page review: added words highlighted, with a note and a fact flag](docs/images/create-review.png)
+![Create page review: each drafted bullet with its clarity checks. With the strict rewrite prompt the model kept the student's own words here, so nothing is highlighted or flagged.](docs/images/create-review.png)
 
 ## Evaluation
 

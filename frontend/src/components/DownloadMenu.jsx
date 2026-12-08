@@ -73,6 +73,8 @@ export default function DownloadMenu({ submission, resume, onError }) {
     const index = items.indexOf(document.activeElement);
     if (e.key === "ArrowDown") { e.preventDefault(); items[(index + 1) % items.length]?.focus(); }
     if (e.key === "ArrowUp") { e.preventDefault(); items[(index - 1 + items.length) % items.length]?.focus(); }
+    // Tab leaves the menu from any item (arrows move inside it), so it closes (W7).
+    if (e.key === "Tab") setOpen(false);
   };
 
   // Tabbing out of the menu closes it, like clicking elsewhere (W7).

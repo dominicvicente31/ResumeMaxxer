@@ -30,7 +30,9 @@ The API takes the choice as `template` in the body of `POST /api/export/pdf` and
 
 **Checked in Word:** all 34 Word files from the T5 check (17 resumes in both looks) opened in Word 16 read-only, with no repair prompt. Two of them, one per look, were saved to PDF from Word and inspected: same layout as our PDF, headings and dates aligned, bullets indented. Calibri is narrower than Helvetica, so a long bullet can fit on one line in Word and wrap in the PDF.
 
-**Not checked:** Google Docs and LibreOffice (LibreOffice isn't installed on the machine used). **T4's done-when also needs two teammates to sign off on the look**; this table is the input for that, not the sign-off.
+**Checked in Google Docs and LibreOffice (Dec 8, after the T6 layout change):** four Word files (the demo resume in both looks, a two-page Classic resume, and a Modern resume with a Certifications section) were uploaded to Google Drive as Google Docs and exported back as PDF, and converted with LibreOffice 26.8 (`soffice --headless --convert-to pdf`). Both opened every file without complaint. Each kept the layout: centered or left-aligned header, ruled capital headings, dates right-aligned on the role line, employer in italics underneath, indented bullets, navy accents in Modern. Page counts matched ours (1, 1, 2, 1), and the two-page file broke between sections in both. Both embedded Calibri, the font the Word file asks for: Google Docs has it, and LibreOffice used the copy installed with Windows. LibreOffice on a machine without Calibri would substitute another font, which can move line breaks; that case wasn't tested. Side-by-side renders from all four (our PDF, Word, Google Docs, LibreOffice): `evaluation/reviews/t4_renders/`.
+
+**Sign-off:** the team is now one person, so the done-when's "two teammates sign off" becomes one reviewer's sign-off, recorded with `python -m evaluation.review_page` (see `evaluation/reviews/`).
 
 ## T5: the page-count estimate against Word
 

@@ -1,0 +1,94 @@
+{
+  "provider": "anthropic",
+  "runs": 3,
+  "cases": {
+    "example_01": {
+      "scores": [
+        63,
+        65,
+        66
+      ],
+      "spread": 3
+    },
+    "example_02": {
+      "scores": [
+        61,
+        65,
+        67
+      ],
+      "spread": 6
+    },
+    "example_03": {
+      "scores": [
+        68,
+        66,
+        68
+      ],
+      "spread": 2
+    },
+    "example_04": {
+      "scores": [
+        68,
+        72,
+        70
+      ],
+      "spread": 4
+    },
+    "example_05": {
+      "scores": [
+        73,
+        74,
+        74
+      ],
+      "spread": 1
+    },
+    "example_06": {
+      "scores": [
+        76,
+        77,
+        80
+      ],
+      "spread": 4
+    },
+    "example_07": {
+      "scores": [
+        62,
+        54,
+        55
+      ],
+      "spread": 8
+    },
+    "example_08": {
+      "scores": [
+        70,
+        68,
+        71
+      ],
+      "spread": 3
+    },
+    "example_09": {
+      "scores": [
+        75,
+        74,
+        76
+      ],
+      "spread": 2
+    },
+    "example_10": {
+      "scores": [
+        82,
+        83,
+        82
+      ],
+      "spread": 1
+    }
+  },
+  "max_spread": 8,
+  "stable_within_5": false,
+  "junk_inputs": {
+    "not a resume": -1,
+    "not a posting": -1,
+    "gibberish": -1
+  },
+  "junk_all_minus_one": true
+}

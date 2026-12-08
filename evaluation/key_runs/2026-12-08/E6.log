@@ -1,0 +1,8 @@
+Wrote 20 case(s) to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\repeat\results_repeat.csv, settings to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\repeat\results_repeat_manifest.json, and rewritten resumes to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\repeat\results_repeat_resumes.json
+  mean alignment_before: 71.750
+  mean alignment_after: 72.100
+  mean relevance_before: 0.068
+  mean relevance_after: 0.068
+  mean clarity_before: 0.626
+  mean clarity_after: 0.667
+  mean factual_accuracy: 1.000
