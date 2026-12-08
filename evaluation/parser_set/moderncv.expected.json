@@ -1,0 +1,44 @@
+{
+  "contact": {
+    "name": "Omar Haddad",
+    "email": "omar.haddad.demo@example.edu",
+    "phone": "713-555-0186",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Gulf Coast University",
+      "degree": "B.S. Chemical Engineering",
+      "dates": "2023 - 2027",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Process Engineering Intern",
+      "organization": "Bayou Refining",
+      "dates": "2025 - 2025",
+      "facts": [
+        "Collected flow meter readings for a heat exchanger study",
+        "Updated piping diagrams in AutoCAD"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Tutor",
+      "organization": "Gulf Coast University",
+      "dates": "2024 - 2025",
+      "facts": [
+        "Tutored general chemistry students"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "AutoCAD",
+    "Aspen HYSYS",
+    "MATLAB"
+  ],
+  "other_sections": []
+}

@@ -1,0 +1,46 @@
+{
+  "contact": {
+    "name": "Daniel Reyes",
+    "email": "dreyes.demo@example.com",
+    "phone": "415-555-0172",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Bayview College",
+      "degree": "B.A. Economics",
+      "dates": "Dec 2026",
+      "details": "Minor in Statistics"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Finance Intern",
+      "organization": "Coastline Credit Union",
+      "dates": "Jun 2025 - Aug 2025",
+      "facts": [
+        "Reconciled monthly branch expense reports in Excel",
+        "Prepared slides summarizing loan volume for the branch manager"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Peer Tutor",
+      "organization": "Bayview College Learning Center",
+      "dates": "Jan 2024 - May 2025",
+      "facts": [
+        "Tutored introductory microeconomics twice a week",
+        "Held review sessions before midterms"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "Excel",
+    "Stata",
+    "PowerPoint",
+    "Financial modeling"
+  ],
+  "other_sections": []
+}

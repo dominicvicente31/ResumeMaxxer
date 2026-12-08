@@ -1,0 +1,68 @@
+{
+  "contact": {
+    "name": "Maya Okafor",
+    "email": "maya.okafor@example.edu",
+    "phone": "(619) 555-0141",
+    "links": [
+      "linkedin.com/in/mayaokafor-demo"
+    ]
+  },
+  "education": [
+    {
+      "school": "Harbor State University",
+      "degree": "B.S. Computer Science",
+      "dates": "May 2027",
+      "details": "GPA 3.6; Data Structures, Databases"
+    }
+  ],
+  "experience": [
+    {
+      "title": "IT Help Desk Assistant",
+      "organization": "Harbor State University",
+      "dates": "Sep 2025 - Present",
+      "facts": [
+        "Resolved password and Wi-Fi tickets for students and staff",
+        "Imaged 30 lab laptops before the fall term",
+        "Wrote a how-to page for connecting printers"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Cashier",
+      "organization": "Sunrise Market",
+      "dates": "Jun 2024 - Aug 2025",
+      "facts": [
+        "Handled cash and card payments during evening shifts",
+        "Trained two new cashiers on the register"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "Course Planner",
+      "organization": "Software Engineering class",
+      "dates": "Spring 2026",
+      "facts": [
+        "Built a React page that checks prerequisites",
+        "Stored course data in SQLite"
+      ],
+      "bullets": []
+    }
+  ],
+  "skills": [
+    "Python",
+    "Java",
+    "SQL",
+    "React",
+    "Git"
+  ],
+  "other_sections": [
+    {
+      "heading": "Awards",
+      "lines": [
+        "Dean's List, Fall 2025"
+      ]
+    }
+  ]
+}

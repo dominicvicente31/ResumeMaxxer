@@ -1,0 +1,60 @@
+{
+  "contact": {
+    "name": "Aiden Brooks",
+    "email": "aiden.brooks.demo@example.edu",
+    "phone": "512-555-0118",
+    "links": [
+      "github.com/aidenbrooks-demo"
+    ]
+  },
+  "education": [
+    {
+      "school": "Hill Country University",
+      "degree": "B.S. Computer Engineering",
+      "dates": "Aug 2023 - May 2027",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Software Engineering Intern",
+      "organization": "Pinecrest Logistics",
+      "dates": "May 2025 - Aug 2025",
+      "facts": [
+        "Added unit tests to a Python shipping-rate service",
+        "Fixed date bugs in a nightly report job"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Teaching Assistant",
+      "organization": "Hill Country University",
+      "dates": "Jan 2025 - May 2025",
+      "facts": [
+        "Graded C programming labs for 40 students",
+        "Held weekly office hours"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "Smart Plant Monitor",
+      "organization": "Embedded Systems class",
+      "dates": "Fall 2024",
+      "facts": [
+        "Read soil moisture with an Arduino sensor",
+        "Sent readings to a phone over Bluetooth"
+      ],
+      "bullets": []
+    }
+  ],
+  "skills": [
+    "C",
+    "C++",
+    "Python",
+    "Linux",
+    "Arduino"
+  ],
+  "other_sections": []
+}

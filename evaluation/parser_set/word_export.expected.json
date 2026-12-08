@@ -1,0 +1,51 @@
+{
+  "contact": {
+    "name": "Jordan Kim",
+    "email": "jordan.kim.demo@example.edu",
+    "phone": "(773) 555-0107",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Midway University",
+      "degree": "B.S. Nursing",
+      "dates": "May 2027",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Patient Care Technician",
+      "organization": "Lakeview General Hospital",
+      "dates": "Jun. 2025 - Present",
+      "facts": [
+        "Recorded vital signs for patients on a medical floor",
+        "Helped patients walk after surgery"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Volunteer",
+      "organization": "Northside Food Pantry",
+      "dates": "Sep. 2023 - May 2025",
+      "facts": [
+        "Sorted donations on Saturday mornings"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "Vital signs",
+    "Epic EHR",
+    "BLS"
+  ],
+  "other_sections": [
+    {
+      "heading": "Honors",
+      "lines": [
+        "Midway Nursing Scholarship, 2024"
+      ]
+    }
+  ]
+}

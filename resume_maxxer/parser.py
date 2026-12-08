@@ -17,6 +17,8 @@ from resume_maxxer.models import Contact, Education, Entry, Resume, Section
 SUPPORTED_EXTENSIONS = ["docx", "pdf", "txt"]
 
 SECTION_ALIASES = {
+    # Lines under a "Contact" heading (two-column templates) belong with the header.
+    "header": {"contact", "contact information", "contact info", "contact details"},
     "education": {"education", "academic background"},
     "experience": {
         "experience", "work experience", "professional experience",
@@ -24,7 +26,7 @@ SECTION_ALIASES = {
         "leadership", "leadership experience", "volunteer experience",
     },
     "projects": {"projects", "academic projects", "personal projects", "class projects"},
-    "skills": {"skills", "technical skills", "skills and interests"},
+    "skills": {"skills", "technical skills", "skills and interests", "skills & interests", "core skills"},
 }  # fmt: skip
 
 # Headings kept as other_sections even when not written in capitals.
@@ -36,7 +38,12 @@ OTHER_HEADINGS = {
     "professional summary", "references",
 }  # fmt: skip
 
-_BULLET_RE = re.compile(r"^\s*(?:[•·▪●◦○*–—-]|\d+[.)])\s+")
+# A bullet marker: ASCII ones need a space after them; symbol glyphs may not
+# have one, since PDFs often drop it (LaTeX itemize bullets come out as U+FFFD,
+# Word's Symbol-font bullet as U+F0B7).
+_BULLET_RE = re.compile(
+    r"^\s*(?:(?:[•·▪●◦○*–—-]|\d+[.)])\s+|[•▪●◦○‣⁃∙■□➢►▸✓\uf0b7\uf0a7\ufffd]\s*)"
+)
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE_RE = re.compile(r"(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)?\d{3}[\s.-]\d{4}")
 _LINK_RE = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|io|dev|org|net|me)/\S+", re.IGNORECASE)
@@ -45,7 +52,37 @@ _DATE_POINT = rf"(?:(?:{_MONTH}|Fall|Spring|Summer|Winter)\s+)?\d{{4}}"
 _DATE_RE = re.compile(
     rf"{_DATE_POINT}(?:\s*(?:-|–|—|to)\s*(?:{_DATE_POINT}|Present|Current|Now))?", re.IGNORECASE
 )
-_TITLE_SPLIT_RE = re.compile(r"\s*(?:,|\||\t|\s[–—-]\s)\s*")
+# Separators inside an entry or education heading: comma, |, tab, a spaced dash
+# (-, --, en or em dash), a spaced slash or middle dot, or a wide gap (layout-mode PDF text).
+_SEPARATOR = r"\||\t|\s[–—-]{1,2}\s|\s/\s|\s·\s|\s{3,}"
+_TITLE_SPLIT_RE = re.compile(rf"\s*(?:,|{_SEPARATOR})\s*")
+_STRONG_SPLIT_RE = re.compile(rf"\s*(?:{_SEPARATOR})\s*")
+_STATES = (
+    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ "
+    "NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC"
+).split()
+# "Austin, TX" or "Remote" standing on its own: at the start, or after a separator.
+_LOCATION_RE = re.compile(
+    rf"(?:^|,\s*|{_SEPARATOR})(?:(?:[A-Z][\w.'-]+ ){{0,2}}[A-Z][\w.'-]+,\s?(?:{'|'.join(_STATES)})|Remote)"
+    rf"(?=\s*(?:$|,|{_SEPARATOR}))"
+)
+_DEGREE_RE = re.compile(
+    r"^(?:B\.?B\.?A\.?|B\.?\s?[AS]c?\.?|M\.?\s?[AS]c?\.?|MBA|Ph\.?\s?D|A\.?\s?[AS]\.?|B\.?\s?F\.?A|B\.?\s?Eng|M\.?\s?Eng"
+    r"|Bachelor|Master|Doctor|Associate)\b",
+    re.IGNORECASE,
+)
+_ROLE_WORDS = set("""
+intern interns internship assistant associate analyst engineer developer programmer tutor counselor
+counsellor technician volunteer cashier barista manager coordinator specialist representative
+researcher scientist lead president officer member director designer consultant clerk server host
+teacher instructor aide fellow trainee writer editor ambassador mentor captain supervisor operator
+administrator advisor receptionist nurse technologist lifeguard chair treasurer secretary founder
+""".split())
+_ORG_WORDS = set("""
+university college institute school academy inc llc ltd corp corporation company co department
+center centre lab laboratory hospital bank union foundation association club society agency group
+office library museum market store cafe coffee restaurant clinic church city county logistics
+""".split())
 
 
 # --- text extraction ---------------------------------------------------
@@ -152,13 +189,35 @@ def _gutter(lines: list[str]) -> int | None:
     return best
 
 
+def _is_aside(fragment: str) -> bool:
+    """A date or a location: what one-column templates right-align beside a heading."""
+    fragment = fragment.strip()
+    return bool(_DATE_RE.fullmatch(fragment) or _LOCATION_RE.fullmatch(fragment))
+
+
 def _split_columns(page_text: str) -> str:
+    """Read a two-column page one column at a time.
+
+    Right-aligned dates and locations (Jake's resume and similar one-column
+    templates) also leave a gap down the page; when most of the right-hand
+    pieces are dates or locations, the page is kept whole. A line that runs
+    across the gap (a centered header) stays whole too, so no word is cut.
+    """
     lines = page_text.splitlines()
     column = _gutter(lines)
     if column is None:
         return page_text
-    left = [line[:column].strip() for line in lines]
-    right = [line[column:].strip() for line in lines]
+    pieces = [line[column:].strip() for line in lines if line[column:].strip()]
+    if pieces and sum(map(_is_aside, pieces)) / len(pieces) >= 0.6:
+        return page_text
+    left: list[str] = []
+    right: list[str] = []
+    for line in lines:
+        if line[max(column - 1, 0) : column + _GAP - 1].strip():
+            left.append(line.strip())  # runs across the gap
+        else:
+            left.append(line[:column].strip())
+            right.append(line[column:].strip())
     return "\n".join(part for part in left + right if part)
 
 
@@ -218,7 +277,7 @@ def _section_of(line: str) -> str | None:
     for section, aliases in SECTION_ALIASES.items():
         if lowered in aliases:
             return section
-    if _BULLET_RE.match(line) or not heading:
+    if _BULLET_RE.match(line) or not heading or _DATE_RE.fullmatch(heading):
         return None
     if lowered in OTHER_HEADINGS or (line.isupper() and len(line.split()) <= 4):
         return _OTHER + heading
@@ -231,6 +290,46 @@ def _split_dates(line: str) -> tuple[str, str]:
         return line.strip(), ""
     rest = (line[: match.start()] + line[match.end() :]).strip(" \t,|()-–—")
     return rest, match.group().strip()
+
+
+def _strip_location(text: str) -> str:
+    """Remove a printed location ("Austin, TX", "Remote") from a heading line."""
+    return _LOCATION_RE.sub(" ", text).strip(" \t,|-–—")
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z]+", text.lower()))
+
+
+def _looks_like_role(text: str) -> bool:
+    return bool(_words(text) & _ROLE_WORDS)
+
+
+def _looks_like_org(text: str) -> bool:
+    return bool(_words(text) & _ORG_WORDS)
+
+
+def _title_and_org(parts: list[str]) -> tuple[str, str]:
+    """Role and employer from a heading's parts. Many templates print the
+    employer first ("Apex Pumps / Intern"); swap when only the second part
+    reads like a role, or only the first like an organization."""
+    parts = [part for part in parts if part]
+    if not parts:
+        return "", ""
+    first, rest = parts[0], ", ".join(parts[1:])
+    if rest and (
+        (_looks_like_role(rest) and not _looks_like_role(first))
+        or (_looks_like_org(first) and not _looks_like_org(rest) and not _looks_like_role(first))
+    ):
+        return rest, first
+    return first, rest
+
+
+def _heading_parts(line: str) -> tuple[list[str], str]:
+    """A heading line split into its parts, with dates and any location taken out."""
+    rest, dates = _split_dates(line)
+    rest = _strip_location(rest)
+    return [part for part in _TITLE_SPLIT_RE.split(rest) if part.strip()], dates
 
 
 def _parse_contact(lines: list[str]) -> Contact:
@@ -247,39 +346,63 @@ def _parse_contact(lines: list[str]) -> Contact:
     return contact
 
 
+def _school_and_degree(text: str) -> tuple[str, str]:
+    """ "School — B.S. Biology" or "School, B.S. Biology" -> (school, degree)."""
+    parts = [part for part in _STRONG_SPLIT_RE.split(text) if part.strip()]
+    if len(parts) == 1 and "," in text:
+        head, tail = text.rsplit(",", 1)
+        if _DEGREE_RE.match(tail.strip()):
+            parts = [head, tail]
+    degrees = [part for part in parts if _DEGREE_RE.match(part.strip())]
+    others = [part for part in parts if part not in degrees]
+    return ", ".join(o.strip() for o in others), ", ".join(d.strip() for d in degrees)
+
+
 def _parse_education(lines: list[str]) -> list[Education]:
     schools: list[Education] = []
     for line in lines:
-        text = _BULLET_RE.sub("", line)
+        text = _BULLET_RE.sub("", line).strip()
         rest, dates = _split_dates(text)
-        if dates or not schools:
-            schools.append(Education(school=rest, dates=dates))
-        elif not schools[-1].degree:
-            schools[-1].degree = text.strip()
+        rest = _strip_location(rest)
+        current = schools[-1] if schools else None
+        if current and not rest and dates and not current.dates:
+            current.dates = dates  # dates on their own line under the school
+        elif current and not current.degree and _DEGREE_RE.match(rest):
+            current.degree = rest  # "B.S. Biology   May 2027" under the school
+            current.dates = current.dates or dates
+        elif dates or not schools:
+            school, degree = _school_and_degree(rest)
+            schools.append(Education(school=school or rest, degree=degree, dates=dates))
+        elif not current.degree:
+            current.degree = text
         else:
-            current = schools[-1]
-            current.details = f"{current.details}; {text.strip()}" if current.details else text.strip()
+            current.details = f"{current.details}; {text}" if current.details else text
     return schools
 
 
 def _parse_entries(lines: list[str]) -> list[Entry]:
     entries: list[Entry] = []
+    parts: list[list[str]] = []  # each entry's heading parts, from one or more lines
     for line in lines:
         if _BULLET_RE.match(line):
             if not entries:
                 entries.append(Entry())
+                parts.append([])
             entries[-1].facts.append(_BULLET_RE.sub("", line).strip())
             continue
-        rest, dates = _split_dates(line)
-        if entries and not entries[-1].facts:
-            # Second header line of the same entry (e.g. company under the role).
-            current = entries[-1]
-            current.organization = ", ".join(part for part in (current.organization, rest) if part)
-            current.dates = current.dates or dates
+        if entries and entries[-1].facts and line.strip()[:1].islower() and not _DATE_RE.search(line):
+            entries[-1].facts[-1] += " " + line.strip()  # a bullet that wrapped onto a new line
             continue
-        parts = _TITLE_SPLIT_RE.split(rest, maxsplit=1)
-        organization = parts[1] if len(parts) > 1 else ""
-        entries.append(Entry(title=parts[0], organization=organization, dates=dates))
+        found, dates = _heading_parts(line)
+        if entries and not entries[-1].facts:
+            # Another heading line of the same entry (company under the role, dates on their own line).
+            parts[-1] += found
+            entries[-1].dates = entries[-1].dates or dates
+            continue
+        entries.append(Entry(dates=dates))
+        parts.append(found)
+    for entry, found in zip(entries, parts):
+        entry.title, entry.organization = _title_and_org(found)
     return entries
 
 
@@ -289,8 +412,27 @@ def _parse_skills(lines: list[str]) -> list[str]:
         text = _BULLET_RE.sub("", line)
         if ":" in text:  # "Languages: Python, Java"
             text = text.split(":", 1)[1]
-        skills += [skill.strip() for skill in re.split(r"[,;|]", text) if skill.strip()]
+        skills += [skill.strip() for skill in re.split(r"[,;|·•]", text) if skill.strip()]
     return skills
+
+
+def _known_headings() -> list[str]:
+    names = {alias for aliases in SECTION_ALIASES.values() for alias in aliases} | OTHER_HEADINGS
+    return sorted(names, key=len, reverse=True)
+
+
+# A heading stuck to the end of the line before it, as PDFs from LaTeX often
+# extract ("305-555-0164Education", "SpanishActivities").
+_GLUED_HEADING_RE = re.compile(
+    r"^(.*[a-z0-9).])(" + "|".join(
+        re.escape(h.title()) + "|" + re.escape(h.upper()) for h in _known_headings()
+    ) + r"):?$"
+)
+
+
+def _unglue(line: str) -> list[str]:
+    match = _GLUED_HEADING_RE.match(line.strip())
+    return [match.group(1), match.group(2)] if match else [line]
 
 
 def parse_resume_heuristic(text: str) -> Resume:
@@ -298,7 +440,7 @@ def parse_resume_heuristic(text: str) -> Resume:
     Works on conventionally laid-out resumes; needs no API key."""
     sections: dict[str, list[str]] = {"header": []}
     current = "header"
-    for line in text.splitlines():
+    for line in (piece for raw in text.splitlines() for piece in _unglue(raw)):
         if not line.strip():
             continue
         section = _section_of(line.strip())

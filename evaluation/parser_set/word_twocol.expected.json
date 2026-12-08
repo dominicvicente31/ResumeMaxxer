@@ -1,0 +1,66 @@
+{
+  "contact": {
+    "name": "Priya Natarajan",
+    "email": "priya.n.demo@example.edu",
+    "phone": "312-555-0190",
+    "links": [
+      "github.com/priyan-demo"
+    ]
+  },
+  "education": [
+    {
+      "school": "Lakeshore University",
+      "degree": "B.S. Data Science",
+      "dates": "May 2028",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Research Assistant",
+      "organization": "Urban Mobility Lab",
+      "dates": "Jan 2026 - Present",
+      "facts": [
+        "Cleaned bike-share trip data with pandas",
+        "Made weekly charts of station usage for the lab meeting"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "Transit Delay Dashboard",
+      "organization": "Personal project",
+      "dates": "Summer 2025",
+      "facts": [
+        "Pulled train arrival data from a public feed",
+        "Built a Streamlit dashboard of late trains by line"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Spam Classifier",
+      "organization": "Machine Learning class",
+      "dates": "Fall 2025",
+      "facts": [
+        "Trained a logistic regression model on 5,000 emails"
+      ],
+      "bullets": []
+    }
+  ],
+  "skills": [
+    "Python",
+    "pandas",
+    "scikit-learn",
+    "Tableau",
+    "SQL"
+  ],
+  "other_sections": [
+    {
+      "heading": "Languages",
+      "lines": [
+        "English, Tamil, Spanish (basic)"
+      ]
+    }
+  ]
+}

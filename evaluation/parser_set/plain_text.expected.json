@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "name": "Hannah Cohen",
+    "email": "hannah.cohen.demo@example.com",
+    "phone": "646-555-0133",
+    "links": []
+  },
+  "education": [
+    {
+      "school": "Riverside College",
+      "degree": "B.A. Psychology",
+      "dates": "May 2026",
+      "details": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Research Assistant",
+      "organization": "Riverside Child Development Lab",
+      "dates": "Sep 2024 - May 2026",
+      "facts": [
+        "Scheduled study visits with families",
+        "Entered survey answers into SPSS"
+      ],
+      "bullets": []
+    },
+    {
+      "title": "Front Desk Assistant",
+      "organization": "Riverside Recreation Center",
+      "dates": "Jan 2023 - Aug 2024",
+      "facts": [
+        "Checked in members and answered phone calls"
+      ],
+      "bullets": []
+    }
+  ],
+  "projects": [],
+  "skills": [
+    "SPSS",
+    "Qualtrics",
+    "Excel",
+    "Spanish"
+  ],
+  "other_sections": []
+}
