@@ -66,4 +66,18 @@ What it found, and what changed:
 
 **Our own reader** (the default, `python -m evaluation.ats_check`) reads 100% of fields in every format and look, before and after these changes. It is our own text extraction and rule-based parser, so it only shows the text stays in reading order; it could not find either problem above, which is why the independent run matters.
 
-**Not done:** the story asks for the **Word** file to go through a parser. OpenResume reads only PDFs, and the Word file has the same layout, so the findings should carry over, but no independent parser has read a .docx. A trial of a commercial parser (Affinda, Sovren/Textkernel) would cover it: wrap it in a script that prints the JSON shape in `ats_check.py`'s docstring and run `--command` without `--formats`.
+**Word files: resume-parser.** The open-source [`resume-parser`](https://github.com/perminder-klair/resume-parser) npm package (v1.1.0, ISC license) reads .docx files, which OpenResume can't. It is a rule-based parser of the kind early ATS products used: it finds sections by heading words and pulls the name, email and phone with patterns. It is not split into jobs, so it returns the Experience section as one block of text; for it, `ats_check` counts a job's title, employer and dates as right when all of them land in the Experience section. That is weaker than OpenResume's per-job fields. Setup and the four small fixes the wrapper needs to run the package at all (the package fetches linked GitHub and LinkedIn pages, which is switched off; plus two packaging bugs): `evaluation/resume_parser/parse.js`.
+
+| Word look | Name | Email | Phone | Skills | Job titles in Experience | Employers in Experience | Dates in Experience |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Classic | 100% | 100% | 100% | 90% | 100% | 100% | 100% |
+| Modern | 100% | 100% | 100% | 90% | 100% | 100% | 100% |
+
+The one miss (both looks): the package's list of section headings has no "Activities", so that section ran into Skills. Students with an unusual section name may see the same in a real ATS. Also: the demo resume's phone "555-0102" has no area code, and the package's phone pattern requires one; every parser-set resume has a full number. Run it with:
+
+```
+cd evaluation/resume_parser && npm install --ignore-scripts && cd ../..
+python -m evaluation.ats_check --formats docx --command "node evaluation/resume_parser/parse.js {file}"
+```
+
+**T6 is done:** the exported Word file went through a free parser not written by us (resume-parser), and so did the PDF (OpenResume). Both read 100% of contact details. Neither is a commercial ATS, and both are rule-based; a trial of a commercial parser would be a stronger check.

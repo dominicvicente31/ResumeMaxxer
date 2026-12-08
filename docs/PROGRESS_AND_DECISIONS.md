@@ -93,7 +93,7 @@ The app and every planned feature work; what remains before submission is mostly
 | Web experience (W) | W1–W8 (W1 hallway test passed Dec 7; W8 extended Dec 7) | — |
 | LLM and truthfulness (L) | L1 smoke test; L2 prompt fix measured once; L3 labeled set plus a free added-words check (19 of 20 caught, Dec 8); L4 judge on the labeled set; one script for every paid run | Teammate fills the L2 hand-read sheet; L4 judge on real rewrites, L5 advice ratings, L6 cheaper-model run, L7 stability run (all need credits) |
 | Job matching (M) | M3 band calibration (synthetic); M4 tokens; M5 fallback keywords; M7 interim answer; M1 second source (The Muse) | M1 fetch postings (record The Muse's terms first), then M2 retrain; M6 model vs TF-IDF vs human |
-| Parsing and export (T) | T1 10-layout test set and T2 fixes (67% to 100%); T3 kept sections; T5 page count, checked against Word; T7 second template and Unicode font; T8 parse limits | T1 real resumes; T4 Google Docs and LibreOffice check and teammate sign-off; T6 an independent parser on the Word file (PDF done with OpenResume) |
+| Parsing and export (T) | T1 10-layout test set and T2 fixes (67% to 100%); T3 kept sections; T5 page count, checked against Word; T6 read back by two free parsers (OpenResume for PDF, resume-parser for Word); T7 second template and Unicode font; T8 parse limits; T4 checked in Word, Google Docs and LibreOffice | T1 real resumes; T4 sign-off (review page) |
 | Evaluation (E) | E1 cases; E2 first run; E5 charts; E6 manifests | E3, E4, E9 human ratings; repeat run to confirm E2b |
 
 The original schedule slipped once: the week 1 checkpoint (first real-key run by Nov 22) was met on Nov 28.
