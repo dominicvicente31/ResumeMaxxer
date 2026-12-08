@@ -2,7 +2,7 @@
 
 AI resume advice, formatting, and creation for students and recent graduates. CS 450 final project by Dominic Vicente, Prakhar Sahu, Jason Zaelit, Titus, and Adyant.
 
-Upload a draft resume and a job posting to get a model-graded alignment score, writing advice, and rewritten bullets that stay true to what you did, then download it in a consistent template. No resume yet? The Create page builds one from a short questionnaire.
+Upload a draft resume and a job posting to get a model-graded alignment score, writing advice, and rewritten bullets that stay true to what you did, then download it as PDF, Word or text in a Classic or Modern look. No resume yet? The Create page builds one from a short questionnaire.
 
 The guiding promise is **"nothing you didn't say"**: every rewrite is checked against the student's own wording before it is shown.
 
@@ -61,11 +61,12 @@ cd frontend && npm run demo:check   # rehearse docs/DEMO_SCRIPT.md (servers runn
 python -m resume_maxxer.smoke       # first thing to run with a new key: calls every model function once
 python -m evaluation.run_eval       # test plan: writes evaluation/results.csv and run_manifest.json
 python -m evaluation.make_charts [results.csv]   # results table, Wilcoxon tests, one chart per metric
-python -m resume_maxxer.fetch_postings           # job postings from USAJOBS (needs a free key), into data/
+python -m resume_maxxer.fetch_postings           # job postings from USAJOBS (needs a free key), into data/;
+                                                 #   --source muse for The Muse (see data/README.md)
 python -m resume_maxxer.train                    # fit TF-IDF on data/job_postings/, saves models/
 ```
 
-More evaluation tools (see each file's docstring): `measure_factcheck [--judge]`, `calibrate_bands`, `rating_sheets make|agree`, `alignment_checks stability|length`, `advice_review`, `compare_runs`, `compare_tfidf`, `score_parser`, all run as `python -m evaluation.<name>`. Commands that need a key, with costs: [docs/KEY_RUNS.md](docs/KEY_RUNS.md).
+More evaluation tools (see each file's docstring): `measure_factcheck [--judge]`, `claim_review make|check` (L2 hand read), `ats_check` (read exports back), `key_runs` (every paid run in order), `calibrate_bands`, `rating_sheets make|agree`, `alignment_checks stability|length`, `advice_review`, `compare_runs`, `compare_tfidf`, `score_parser`, all run as `python -m evaluation.<name>`. Commands that need a key, with costs: [docs/KEY_RUNS.md](docs/KEY_RUNS.md).
 
 ## AI techniques
 
@@ -195,7 +196,7 @@ Versions: `requirements.txt` (Python) and `frontend/package.json` (JavaScript, e
 
 - **Branches:** `main` holds released work; `develop` collects finished stories; each story is built on a feature branch (for example `prakhar/l2-prompt-fix`) and merged by pull request after review. CI must pass before merging.
 - **Commits** name the work-plan story they belong to (`L2: ...`, `M7: ...`, `W8: ...`), so history maps to the plan.
-- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 14 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
+- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 16 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
 
 | Team member | Area |
 | --- | --- |
@@ -213,7 +214,9 @@ Versions: `requirements.txt` (Python) and `frontend/package.json` (JavaScript, e
 | [docs/WORK_PLAN.md](docs/WORK_PLAN.md) | Areas, owners, stories, schedule, risks |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Step-by-step demo |
 | [docs/KEY_RUNS.md](docs/KEY_RUNS.md) | Commands that need an API key, with costs |
-| [docs/L2_PROMPT_LOG.md](docs/L2_PROMPT_LOG.md) | The truthfulness problem and the prompt fix |
+| [docs/L2_PROMPT_LOG.md](docs/L2_PROMPT_LOG.md) | The truthfulness problem, the prompt fix, and the free added-words check |
+| [docs/T1_PARSER_RESULTS.md](docs/T1_PARSER_RESULTS.md) | Parser test set of 10 layouts, and what it found |
+| [docs/T4_T7_EXPORT.md](docs/T4_T7_EXPORT.md) | Export looks, Unicode font, page count against Word, read-back check |
 | [docs/RATING_RUBRICS.md](docs/RATING_RUBRICS.md) | Rubrics for human raters |
 | [docs/W1_USABILITY_REVIEW.md](docs/W1_USABILITY_REVIEW.md) | Usability findings and hallway test |
 | [frontend/README.md](frontend/README.md) | Frontend setup, pages, e2e |

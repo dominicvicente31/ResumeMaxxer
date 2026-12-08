@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { checkBullet, regenerateBullet } from "../api/client.js";
-import { ISSUE_HELP, describeFlags, effectiveBullet } from "../review/bulletReview.js";
+import { ISSUE_HELP, addedWords, describeAdded, describeFlags, effectiveBullet } from "../review/bulletReview.js";
 
 const CHOICE_LABEL = { revised: "Using the rewrite", original: "Using your original", edited: "Using your edit" };
 
@@ -32,6 +32,12 @@ export default function BulletRow({ bullet: b, entry, jobDescription, canRegener
     setEditing(false);
   };
   const unchanged = b.revised && b.revised === b.original;
+  // Phrases the rewrite adds beyond the student's own words (L2): the purpose and
+  // outcome clauses E2 found, which the fact guard's rules can't see.
+  const addedNote =
+    current.choice === "revised" && !unchanged && b.revised
+      ? describeAdded(addedWords(b.revised, [b.original, ...(entry.facts ?? []), entry.context ?? ""]).phrases)
+      : "";
 
   const act = async (label, work) => {
     setBusy(label);
@@ -111,6 +117,7 @@ export default function BulletRow({ bullet: b, entry, jobDescription, canRegener
               current.text || <span className="muted">(removed)</span>
             )}
 
+            {addedNote && <div className="flag">{addedNote}</div>}
             {current.flags.length > 0 && <div className="flag">{describeFlags(current.flags)}</div>}
 
             {current.issues?.length > 0 && (

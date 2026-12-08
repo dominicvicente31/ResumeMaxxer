@@ -78,10 +78,29 @@ Do not read the alignment drop as proof that the rewrites got worse. The grader 
 
 For the report: the fix trades some polish for truthfulness. The project's promise is "nothing you didn't say", so keeping the strict prompt is the consistent choice, but say plainly that clarity gains are smaller (+0.04 instead of +0.15) and the alignment gain disappeared.
 
+## A free check for added words (Dec 8)
+
+`factcheck.added_claims` is the Create page's "added words" highlight ported to Python: it lists runs of two or more content words in a bullet that the student never wrote. It makes no model call. The Results page now shows the same note under a rewrite ("Added: "...". Keep it only if true."), so the plain-word additions E2 found are pointed out even without the judge.
+
+On the 40-bullet labeled set (`python -m evaluation.measure_factcheck`, report key `layers`):
+
+| Layer | Numbers | Named terms | Plain words | False alarms |
+| --- | --- | --- | --- | --- |
+| Rules | 5/5 | 6/6 | 0/9 | 0/20 |
+| Added words | 1/5 | 3/6 | 8/9 | 0/20 |
+| Both (free) | 5/5 | 6/6 | **8/9** | **0/20** |
+| Judge (Dec 6, paid) | 5/5 | 6/6 | 9/9 | 0/20 |
+
+The one miss is "Redesigned the signup flow, increasing volunteer signups": "volunteer" and "signups" are the student's own words, so only "increasing" is new and one word is below the threshold. Counting words can't see a claim built from words the student already used. With one content word as the threshold it catches 9 of 9 but false-alarms on 5 of 20 faithful bullets (synonyms like "Tutored" for "helped"), so the threshold stays at two.
+
+On real rewrites it flags 39 of 112 bullets in E2 (35%, before the prompt fix; it finds the logged examples) and 1 of 111 in E2b ("Used Git for version control of the team's code", which most readers would call fine). That fits the first read of E2b. It is not a substitute for the hand read below: it is a rule written by us and checked on our own labeled set.
+
+**Hand-read sheet:** `python -m evaluation.claim_review make` writes `evaluation/ratings/claims/claims_sheet.csv`: all 111 E2b bullets with their facts, a blank `verdict` column (ok, borderline, invented), and no automatic flags shown. `claim_review check` then reports the invented rate and how many invented bullets each check caught. `make --judge` (about $0.40) adds the model judge to the key, which is item 3 below and the L4 measurement on real rewrites.
+
 ## What is left for L2 to be done
 
-1. A teammate reads the 111 new bullets in `evaluation/e2b/results_e2b_resumes.json` against their facts, decides the 3 borderline rows, and adds anything missed. The story asks for a hand read.
+1. A teammate fills `evaluation/ratings/claims/claims_sheet.csv` (the 111 E2b bullets against their facts) and runs `python -m evaluation.claim_review check`. The story asks for a hand read; the 3 borderline rows from the first read are among them.
 2. Repeat the run once more (E6) after the last prompt change, to check the near-zero rate holds. One run is a sample, not a guarantee.
-3. Optional, about $0.40 in calls: run the model judge over the 111 new bullets (`factcheck.unsupported_claims(..., judge=True)`) and compare it with the hand read.
+3. About $0.40 in calls: `python -m evaluation.claim_review make --judge` puts the model judge next to the free checks, for comparison with the hand read (also L4). `python -m evaluation.key_runs` does this with the E6 repeat.
 4. Decide with the team whether to keep the strict prompt given the smaller clarity gain.
 5. GitHub issues for the invented details, if the team wants them: the five in the table above are the ones that existed before the fix.
