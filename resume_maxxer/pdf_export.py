@@ -52,13 +52,12 @@ class Style:
     name_pt: int
     accent: tuple[int, int, int]
     muted: tuple[int, int, int]
-    heading_caps: bool
-    org_on_own_line: bool
+    small_headings: bool  # body-size headings with a thin rule (classic); else larger with a thicker rule
 
 
 STYLES = {
-    "classic": Style(name_align="C", name_pt=NAME_PT, accent=(0, 0, 0), muted=(0, 0, 0), heading_caps=True, org_on_own_line=False),
-    "modern": Style(name_align="L", name_pt=24, accent=(31, 58, 95), muted=(85, 85, 85), heading_caps=False, org_on_own_line=True),
+    "classic": Style(name_align="C", name_pt=NAME_PT, accent=(0, 0, 0), muted=(0, 0, 0), small_headings=True),
+    "modern": Style(name_align="L", name_pt=24, accent=(31, 58, 95), muted=(85, 85, 85), small_headings=False),
 }
 
 
@@ -158,10 +157,11 @@ class _ResumePDF(FPDF):
         self.ln(3)
         self.keep_room(4)  # the heading plus its first entry's first lines
         self.set_text_color(*style.accent)
-        self.use_font("B", self.body_pt + (0 if style.heading_caps else 1.5))
-        self.cell(0, LINE_MM + (0 if style.heading_caps else 1), self.t(text.upper() if style.heading_caps else text), new_x="LMARGIN", new_y="NEXT")
+        self.use_font("B", self.body_pt + (0 if style.small_headings else 1.5))
+        # Bold capitals in both looks: tracking systems use them to find section headings (T6).
+        self.cell(0, LINE_MM + (0 if style.small_headings else 1), self.t(text.upper()), new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(*style.accent)
-        self.set_line_width(0.2 if style.heading_caps else 0.4)
+        self.set_line_width(0.2 if style.small_headings else 0.4)
         y = self.get_y()
         self.line(self.l_margin, y, self.w - self.r_margin, y)
         self.set_text_color(0, 0, 0)
@@ -170,7 +170,7 @@ class _ResumePDF(FPDF):
 
     def heading_with_dates(self, left: str, dates: str, sub: str = "") -> None:
         """Bold heading with dates on the first line at the right; a long heading
-        wraps beside them. `sub` (the employer in the modern template) goes
+        wraps beside them. `sub` (the employer) goes
         underneath in italics."""
         self.keep_room(3 if sub else 2)
         date_width = 0.0
@@ -212,11 +212,9 @@ class _ResumePDF(FPDF):
 
     def entries(self, entries: list[Entry]) -> None:
         for entry in entries:
-            if self.style_.org_on_own_line:
-                self.heading_with_dates(entry.title or entry.organization, entry.dates, entry.organization if entry.title else "")
-            else:
-                left = ", ".join(part for part in (entry.title, entry.organization) if part)
-                self.heading_with_dates(left, entry.dates)
+            # Role and employer on separate lines: a tracking system reading "Role, Employer"
+            # as one line took it all for the employer (T6).
+            self.heading_with_dates(entry.title or entry.organization, entry.dates, entry.organization if entry.title else "")
             for bullet in entry.bullets or entry.facts:
                 self.bullet(bullet)
             self.ln(1.2)

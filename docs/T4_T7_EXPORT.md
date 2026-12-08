@@ -6,11 +6,11 @@ Written Dec 8, 2026. Covers the PDF and Word downloads (`resume_maxxer/pdf_expor
 
 **Two looks, in both PDF and Word.** The download menu now has a "Look (PDF and Word)" group with two choices. The choice is remembered on the device (`resume-maxxer.template`, cleared by "Clear all my data" like every other `resume-maxxer.*` key) and sent with each download. When Modern is chosen, the main button reads "Download PDF (Modern)". Plain text has no look.
 
-| | Classic (default, unchanged layout) | Modern |
+| | Classic (default) | Modern |
 | --- | --- | --- |
 | Name and contact | Centered, black | Left-aligned, navy name, grey contact line |
-| Section headings | CAPS, bold, thin black rule | Title case, navy, slightly larger, navy rule |
-| Entry heading | "Role, Employer" in bold, dates at the right | Role in bold with dates at the right, employer in grey italics underneath |
+| Section headings | Bold capitals, thin black rule | Bold capitals, navy, slightly larger, thicker navy rule |
+| Entry heading | Role in bold with dates at the right, employer in italics underneath | The same, with the employer and dates in grey |
 | Bullets | • | • in navy |
 
 The API takes the choice as `template` in the body of `POST /api/export/pdf` and `/docx` (`"classic"` or `"modern"`, default classic); anything else gets a 400. Both looks are one column of plain paragraphs, with no tables or text boxes.
@@ -39,27 +39,29 @@ The Results page warns before download when the resume runs past one page. The e
 | | Estimate matches Word |
 | --- | --- |
 | Before the Word line height matched the PDF | 32 of 34 |
-| After (shipped) | **33 of 34** |
+| After matching line heights | 33 of 34 (one miss right at the boundary, warning when Word fit one page) |
+| **After the T6 layout change (shipped)** | **34 of 34** |
 
-The one miss is the classic look with 6 extra entries: the estimate says 2 pages, and Word fits it on 1, because Calibri wraps one long bullet fewer times than Helvetica. Both misses were right at the boundary, and both erred toward warning the student, not toward hiding a second page.
+Calibri is narrower than Helvetica, so a long bullet can still wrap once more in the PDF than in Word; the estimate errs toward warning.
 
 ## T6: reading the exported files back
 
-`python -m evaluation.ats_check` exports the 10 parser-set people in both formats and both looks (40 files), reads each one back, and checks the fields an applicant tracking system fills in: name, email, phone, skills, and each job's title, employer and dates.
+`python -m evaluation.ats_check` exports the 10 parser-set people in both looks, reads each file back with a parser, and checks the fields an applicant tracking system fills in: name, email, phone, skills, and each job's title, employer and dates. `--command` runs any outside parser; `--formats pdf` limits it to PDFs.
 
-| File type | Fields right |
-| --- | --- |
-| Word, classic | 100% |
-| Word, modern | 100% |
-| PDF, classic | 100% |
-| PDF, modern | 100% |
+**Independent parser: OpenResume.** [OpenResume](https://github.com/xitanggg/open-resume)'s open-source parser (commit `4f8255a`, Oct 2024) was built to show how a tracking system reads a resume. It reads PDFs only. Setup: `evaluation/openresume/README.md`. It is one heuristic parser, not a commercial ATS.
 
-Before the T4 changes, PDF text came out with dates glued to the front of every heading, so a reader splitting on lines would have mixed dates into titles.
+| PDF look | Name | Email | Phone | Skills | Job titles | Employers | Job dates |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Classic, first version | 100% | 100% | 100% | 100% | **0%** | **0%** | 100% |
+| Modern, first version | 100% | 100% | 100% | 70% | 80% | 80% | 100% |
+| Classic, shipped | 100% | 100% | 100% | 100% | 80% | 80% | 100% |
+| Modern, shipped | 100% | 100% | 100% | 100% | 80% | 80% | 100% |
 
-**This is not the T6 test the story asks for.** The reader here is our own text extraction and rule-based parser. It shows the files keep their text in reading order, in a shape a parser can split, and nothing more: the same code wrote the files. Installing a third-party parser was not possible in this session. To finish T6, run the same script with a free parser wrapped in a small script that prints JSON (the shape is in the script's docstring), for example:
+What it found, and what changed:
+- **Classic's "Role, Employer" on one line** was read as all employer and no title, in every file. OpenResume, like most parsers, expects the role and the employer on separate lines. Both looks now put the employer on its own line under the role. This costs one line per entry.
+- **Modern's title-case headings** weren't recognized as headings: OpenResume finds a section by a bold, all-capitals line (or a few known words like Experience). So Certifications, Activities and Languages ran into Skills. Both looks now use bold capitals for headings.
+- **Still wrong (20% of jobs):** "Camp Counselor" and "Barista" are read as employers, in both looks. OpenResume recognizes a job title by a fixed word list (Assistant, Intern, Engineer...) and these aren't on it. That is the parser's limit, not the layout's; a student with an unusual title may see the same in a real ATS.
 
-```
-python -m evaluation.ats_check --command "node openresume_parse.js {file}"
-```
+**Our own reader** (the default, `python -m evaluation.ats_check`) reads 100% of fields in every format and look, before and after these changes. It is our own text extraction and rule-based parser, so it only shows the text stays in reading order; it could not find either problem above, which is why the independent run matters.
 
-OpenResume's parser (open source, PDF only) or a trial of a commercial parser such as Affinda are options. Record what the parser was, its version, and the table it prints here.
+**Not done:** the story asks for the **Word** file to go through a parser. OpenResume reads only PDFs, and the Word file has the same layout, so the findings should carry over, but no independent parser has read a .docx. A trial of a commercial parser (Affinda, Sovren/Textkernel) would cover it: wrap it in a script that prints the JSON shape in `ats_check.py`'s docstring and run `--command` without `--formats`.

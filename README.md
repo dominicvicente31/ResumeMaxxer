@@ -196,7 +196,7 @@ Versions: `requirements.txt` (Python) and `frontend/package.json` (JavaScript, e
 
 - **Branches:** `main` holds released work; `develop` collects finished stories; each story is built on a feature branch (for example `prakhar/l2-prompt-fix`) and merged by pull request after review. CI must pass before merging.
 - **Commits** name the work-plan story they belong to (`L2: ...`, `M7: ...`, `W8: ...`), so history maps to the plan.
-- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 16 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
+- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 17 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
 
 | Team member | Area |
 | --- | --- |

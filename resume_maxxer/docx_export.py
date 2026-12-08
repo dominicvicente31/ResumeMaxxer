@@ -90,16 +90,16 @@ class _Writer:
             self.accent(line.add_run(" | ".join(parts)), muted=True)
 
     def section_heading(self, text: str) -> None:
-        caps = self.style.heading_caps
+        small = self.style.small_headings
         paragraph = self.doc.add_paragraph()
         hex_colour = "auto" if self.style.accent == (0, 0, 0) else "%02X%02X%02X" % self.style.accent
-        _add_rule_below(paragraph, hex_colour, "6" if caps else "8")  # before spacing, to keep Word's element order
+        _add_rule_below(paragraph, hex_colour, "6" if small else "8")  # before spacing, to keep Word's element order
         paragraph.paragraph_format.space_before = Pt(8)
         paragraph.paragraph_format.space_after = Pt(3)
         paragraph.paragraph_format.keep_with_next = True
-        run = paragraph.add_run(text.upper() if caps else text)
+        run = paragraph.add_run(text.upper())  # bold capitals in both looks (T6)
         run.bold = True
-        if not caps:
+        if not small:
             run.font.size = Pt(12)
         self.accent(run)
 
@@ -123,10 +123,8 @@ class _Writer:
 
     def entries(self, entries: list[Entry]) -> None:
         for entry in entries:
-            if self.style.org_on_own_line:
-                self.heading_with_dates(entry.title or entry.organization, entry.dates, entry.organization if entry.title else "")
-            else:
-                self.heading_with_dates(", ".join(p for p in (entry.title, entry.organization) if p), entry.dates)
+            # Role and employer on separate lines, as in the PDF (T6).
+            self.heading_with_dates(entry.title or entry.organization, entry.dates, entry.organization if entry.title else "")
             bullets = entry.bullets or entry.facts
             for index, bullet in enumerate(bullets):
                 item = self.doc.add_paragraph(bullet, style="List Bullet")

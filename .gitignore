@@ -25,3 +25,9 @@ evaluation/*_resumes.json
 !evaluation/standin/*_resumes.json
 !evaluation/e2/*_resumes.json
 evaluation/ats_results.csv
+
+# OpenResume parser for the T6 check (AGPL, cloned and built locally)
+evaluation/openresume/open-resume/
+evaluation/openresume/node_modules/
+evaluation/openresume/package-lock.json
+evaluation/openresume/openresume_parse.cjs

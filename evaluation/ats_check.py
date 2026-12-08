@@ -3,6 +3,7 @@
 Run from the repo root:
   python -m evaluation.ats_check                       # our own reader (see below)
   python -m evaluation.ats_check --command "<cmd> {file}"   # any external parser
+  python -m evaluation.ats_check --command "..." --formats pdf   # a PDF-only parser
 
 Takes the 10 people in evaluation/parser_set (their answer files), exports
 each to .docx and .pdf in both templates, reads every file back with a
@@ -17,8 +18,8 @@ Readers:
 - --command: any parser that takes a file path and prints JSON to stdout,
   shaped like {"name", "email", "phone", "skills": [...],
   "experience": [{"title", "organization", "dates"}]}. Missing keys count as
-  wrong. Use it with a free parser (for example OpenResume's parser, or a
-  trial of a commercial one) wrapped in a small script that prints that shape.
+  wrong. evaluation/openresume/ wraps OpenResume's parser this way (PDF only):
+  --formats pdf --command "node evaluation/openresume/openresume_parse.cjs {file}"
 
 Comparison is case-insensitive and ignores spaces and punctuation at the ends,
 so "B.S." and "b.s" match but a missing or extra word does not.
@@ -62,11 +63,16 @@ def read_with_command(command: str):
     """A reader that runs `command` with {file} replaced by the path and reads JSON from stdout."""
     def read(path: Path) -> dict:
         args = [part.replace("{file}", str(path)) for part in shlex.split(command, posix=True)]
-        result = subprocess.run(args, capture_output=True, text=True, timeout=120, check=False)
-        try:
-            return json.loads(result.stdout)
-        except json.JSONDecodeError:
-            return {}
+        result = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, check=False)
+        # Some parsers print warnings before their answer: use the last line that is JSON.
+        for line in reversed(result.stdout.splitlines()):
+            try:
+                found = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(found, dict):
+                return found
+        return {}
     return read
 
 
@@ -85,7 +91,10 @@ def check(found: dict, expected: Resume) -> dict[str, bool]:
     }
 
 
-def run(read, folder: Path = PARSER_SET) -> list[dict]:
+FORMATS = ("docx", "pdf")
+
+
+def run(read, folder: Path = PARSER_SET, formats: tuple[str, ...] = FORMATS) -> list[dict]:
     """Export every answer-file resume in each format and template, read it back, and check it."""
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -94,6 +103,8 @@ def run(read, folder: Path = PARSER_SET) -> list[dict]:
             expected = Resume.from_dict(json.loads(answer.read_text(encoding="utf-8")))
             for template in pdf_export.TEMPLATES:
                 for fmt, build in (("docx", docx_export.build_docx), ("pdf", pdf_export.build_pdf)):
+                    if fmt not in formats:
+                        continue
                     path = Path(tmp) / f"{person}_{template}.{fmt}"
                     path.write_bytes(build(expected, template))
                     try:
@@ -118,9 +129,11 @@ def summary(rows: list[dict]) -> dict:
 def main(argv: list[str] | None = None) -> None:
     args = argparse.ArgumentParser(description="Read exported resumes back with a parser (T6).")
     args.add_argument("--command", help='external parser, e.g. "node parse.js {file}"; prints JSON')
+    args.add_argument("--formats", default=",".join(FORMATS), help="comma-separated, e.g. pdf for a PDF-only parser")
     options = args.parse_args(argv)
+    formats = tuple(f.strip() for f in options.formats.split(",") if f.strip() in FORMATS)
     read = read_with_command(options.command) if options.command else read_with_rules
-    rows = run(read)
+    rows = run(read, formats=formats)
     with RESULTS_PATH.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=["person", "format", "template", *FIELDS])
         writer.writeheader()

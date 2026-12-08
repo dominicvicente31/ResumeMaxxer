@@ -34,11 +34,12 @@ The evaluation harness calls the same pipeline modules as the app, so the measur
 
 ## Decision log
 
-Sixteen direction-setting decisions shaped the project; the biggest were moving to React with a model-graded score (Nov 27) and tightening the rewrite prompt for truthfulness (Dec 6). Newest first.
+Seventeen direction-setting decisions shaped the project; the biggest were moving to React with a model-graded score (Nov 27) and tightening the rewrite prompt for truthfulness (Dec 6). Newest first.
 
 | Date | Decision | Why | Trade-off or alternative |
 | --- | --- | --- | --- |
 | Dec 8 | Generate the T1 parser test set (fake people, real template layouts) instead of waiting for collected resumes | Unblocks T2; the layouts are the common ones students use | The parser is now tuned to files we made; real resumes will still find failures |
+| Dec 8 | Put the role and employer on separate lines and use bold capital headings in both looks (T6) | OpenResume's parser read no job titles from Classic's "Role, Employer" line and missed Modern's title-case headings | One more line per entry in Classic |
 | Dec 8 | Add The Muse as a second posting source; keep USAJOBS (M1) | Private-sector internships read differently from federal postings | Terms not yet confirmed; the run must record them |
 | Dec 6 | Raise the job-description minimum from 50 to 100 characters (M7) | With the real model, 7 of 10 jobs cut to 50 characters could not be graded; none failed at 100 | Tested on synthetic jobs only; nothing tested between 50 and 100. To be repeated on real postings |
 | Dec 6 | Build the job-posting corpus from USAJOBS student and recent-graduate listings (M1) | Public-domain OPM data with clear terms; avoids scraping against site terms | Federal postings are more formal than private internships; fetch needs a free key and has not been run yet |
@@ -92,7 +93,7 @@ The app and every planned feature work; what remains before submission is mostly
 | Web experience (W) | W1–W8 (W1 hallway test passed Dec 7; W8 extended Dec 7) | — |
 | LLM and truthfulness (L) | L1 smoke test; L2 prompt fix measured once; L3 labeled set plus a free added-words check (19 of 20 caught, Dec 8); L4 judge on the labeled set; one script for every paid run | Teammate fills the L2 hand-read sheet; L4 judge on real rewrites, L5 advice ratings, L6 cheaper-model run, L7 stability run (all need credits) |
 | Job matching (M) | M3 band calibration (synthetic); M4 tokens; M5 fallback keywords; M7 interim answer; M1 second source (The Muse) | M1 fetch postings (record The Muse's terms first), then M2 retrain; M6 model vs TF-IDF vs human |
-| Parsing and export (T) | T1 10-layout test set and T2 fixes (67% to 100%); T3 kept sections; T5 page count, checked against Word; T7 second template and Unicode font; T8 parse limits | T1 real resumes; T4 Google Docs and LibreOffice check and teammate sign-off; T6 an independent parser |
+| Parsing and export (T) | T1 10-layout test set and T2 fixes (67% to 100%); T3 kept sections; T5 page count, checked against Word; T7 second template and Unicode font; T8 parse limits | T1 real resumes; T4 Google Docs and LibreOffice check and teammate sign-off; T6 an independent parser on the Word file (PDF done with OpenResume) |
 | Evaluation (E) | E1 cases; E2 first run; E5 charts; E6 manifests | E3, E4, E9 human ratings; repeat run to confirm E2b |
 
 The original schedule slipped once: the week 1 checkpoint (first real-key run by Nov 22) was met on Nov 28.

@@ -1,0 +1,11 @@
+{
+  "name": "openresume-ats-check",
+  "private": true,
+  "description": "Runs OpenResume's resume parser on one PDF for evaluation/ats_check.py (T6)",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@reduxjs/toolkit": "1.9.5",
+    "esbuild": "0.21.5",
+    "pdfjs-dist": "3.11.174"
+  }
+}
