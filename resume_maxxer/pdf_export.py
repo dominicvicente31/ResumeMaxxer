@@ -40,27 +40,41 @@ class _ResumePDF(FPDF):
         self.ln(1.5)
 
     def heading_with_dates(self, left: str, dates: str) -> None:
-        self.set_font("Helvetica", "B", BODY_PT)
         width = self.w - self.l_margin - self.r_margin
+        date_width = 0.0
         if dates:
+            # Dates go on the first line at the right; a long heading wraps beside them.
             self.set_font("Helvetica", "", BODY_PT)
-            date_width = self.get_string_width(_latin1(dates)) + 1
-            self.set_font("Helvetica", "B", BODY_PT)
-            self.cell(width - date_width, LINE_MM, _latin1(left))
-            self.set_font("Helvetica", "", BODY_PT)
-            self.cell(date_width, LINE_MM, _latin1(dates), align="R", new_x="LMARGIN", new_y="NEXT")
-        else:
-            self.cell(width, LINE_MM, _latin1(left), new_x="LMARGIN", new_y="NEXT")
+            date_width = self.get_string_width(_latin1(dates)) + 4
+            y = self.get_y()
+            self.set_x(self.w - self.r_margin - date_width)
+            self.cell(date_width, LINE_MM, _latin1(dates), align="R")
+            self.set_xy(self.l_margin, y)
+        self.set_font("Helvetica", "B", BODY_PT)
+        self.multi_cell(width - date_width, LINE_MM, _latin1(left), align="L", new_x="LMARGIN", new_y="NEXT")
+
+    def centered_lines(self, parts: list[str]) -> None:
+        """Center parts joined by " | ", wrapping between parts so none runs past the margins."""
+        width = self.w - self.l_margin - self.r_margin
+        lines: list[str] = []
+        for part in map(_latin1, parts):
+            joined = f"{lines[-1]} | {part}" if lines else part
+            if lines and self.get_string_width(joined) <= width:
+                lines[-1] = joined
+            else:
+                lines.append(part)
+        for line in lines:
+            self.multi_cell(0, LINE_MM, line, align="C", new_x="LMARGIN", new_y="NEXT")
 
     def paragraph(self, text: str) -> None:
         self.set_font("Helvetica", "", BODY_PT)
-        self.multi_cell(0, LINE_MM, _latin1(text), new_x="LMARGIN", new_y="NEXT")
+        self.multi_cell(0, LINE_MM, _latin1(text), align="L", new_x="LMARGIN", new_y="NEXT")
 
     def bullet(self, text: str) -> None:
         self.set_font("Helvetica", "", BODY_PT)
         indent = 5
         self.cell(indent, LINE_MM, "-")
-        self.multi_cell(0, LINE_MM, _latin1(text), new_x="LMARGIN", new_y="NEXT")
+        self.multi_cell(0, LINE_MM, _latin1(text), align="L", new_x="LMARGIN", new_y="NEXT")
 
     def entries(self, entries: list[Entry]) -> None:
         for entry in entries:
@@ -81,11 +95,11 @@ def build_pdf(resume: Resume) -> bytes:
 
     contact = resume.contact
     pdf.set_font("Helvetica", "B", NAME_PT)
-    pdf.cell(0, 9, _latin1(contact.name), align="C", new_x="LMARGIN", new_y="NEXT")
-    contact_line = " | ".join(part for part in (contact.email, contact.phone, *contact.links) if part)
-    if contact_line:
+    pdf.multi_cell(0, 9, _latin1(contact.name), align="C", new_x="LMARGIN", new_y="NEXT")
+    contact_parts = [part for part in (contact.email, contact.phone, *contact.links) if part]
+    if contact_parts:
         pdf.set_font("Helvetica", "", BODY_PT)
-        pdf.cell(0, LINE_MM, _latin1(contact_line), align="C", new_x="LMARGIN", new_y="NEXT")
+        pdf.centered_lines(contact_parts)
 
     if resume.education:
         pdf.section_heading("Education")
