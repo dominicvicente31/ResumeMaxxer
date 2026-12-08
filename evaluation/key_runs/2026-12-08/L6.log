@@ -1,0 +1,8 @@
+Wrote 20 case(s) to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\cheaper\results_cheaper.csv, settings to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\cheaper\results_cheaper_manifest.json, and rewritten resumes to C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\key_runs\2026-12-08\cheaper\results_cheaper_resumes.json
+  mean alignment_before: 67.100
+  mean alignment_after: 65.300
+  mean relevance_before: 0.068
+  mean relevance_after: 0.059
+  mean clarity_before: 0.626
+  mean clarity_after: 0.761
+  mean factual_accuracy: 1.000

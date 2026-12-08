@@ -1,0 +1,35 @@
+{
+  "ran_at": "2026-12-08T23:09:20+00:00",
+  "results": "results_cheaper.csv",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "git_commit": "91dd828",
+  "uncommitted_changes": true,
+  "cases": 20,
+  "prompts_sha": {
+    "system": "cc6028fa151f",
+    "bullet_rules": "98e8b4e25deb",
+    "alignment_system": "3781b88f9488",
+    "llm_py": "b2a29f191070"
+  },
+  "vectorizer": {
+    "trained": false,
+    "sha": null
+  },
+  "llm_errors": 0,
+  "summary": {
+    "alignment_before": 67.1,
+    "alignment_after": 65.3,
+    "relevance_before": 0.06781821570897577,
+    "relevance_after": 0.05854542494846019,
+    "clarity_before": 0.6260714285714286,
+    "clarity_after": 0.7611904761904762,
+    "factual_accuracy": 1.0
+  },
+  "usage": {
+    "calls": 77,
+    "inputTokens": 73629,
+    "outputTokens": 35575,
+    "estimatedCostUsd": null
+  }
+}

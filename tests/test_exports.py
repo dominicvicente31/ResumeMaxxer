@@ -34,12 +34,29 @@ def test_pdf_text_reads_in_order_with_real_bullets(resume, template):
     assert "�" not in text
 
 
+def zlib_text(pdf: bytes) -> bytes:
+    """The PDF's page content streams, uncompressed."""
+    import re
+    import zlib
+    out = b""
+    for stream in re.findall(rb"stream\r?\n(.*?)\r?\nendstream", pdf, re.S):
+        try:
+            out += zlib.decompress(stream)
+        except zlib.error:
+            pass
+    return out
+
+
 def test_templates_differ_where_they_should(resume):
     classic = pdf_text(pdf_export.build_pdf(resume, "classic")).splitlines()
     modern = pdf_text(pdf_export.build_pdf(resume, "modern")).splitlines()
-    assert "EXPERIENCE" in classic and "Experience" in modern
-    assert "Student Assistant, University Library Sep 2025 - Present" in classic
-    assert "Student Assistant Sep 2025 - Present" in modern and "University Library" in modern
+    for lines in (classic, modern):
+        # T6: bold capital headings, and role and employer on separate lines, in both looks
+        assert "EXPERIENCE" in lines
+        assert "Student Assistant Sep 2025 - Present" in lines and "University Library" in lines
+    navy = b"0.1216 0.2275 0.3725 rg"  # modern's accent colour, as fpdf writes it
+    raw = {t: zlib_text(pdf_export.build_pdf(resume, t)) for t in ("classic", "modern")}
+    assert navy in raw["modern"] and navy not in raw["classic"]
 
 
 def test_unknown_template_is_refused(resume):

@@ -139,7 +139,7 @@ Each entry keeps the user's original wording in `facts` and the resume wording i
 | **Fact flag** (yellow) | A number, tool or name in a bullet that isn't in what you wrote | Keep it only if it's true; otherwise use your original or edit |
 | **Highlighted words** (Create page, green) | Words the model added beyond your answers | Same rule: keep them only if they're true |
 
-![Create page review: added words highlighted, with a note and a fact flag](docs/images/create-review.png)
+![Create page review: each drafted bullet with its clarity checks. With the strict rewrite prompt the model kept the student's own words here, so nothing is highlighted or flagged.](docs/images/create-review.png)
 
 ## Evaluation
 
@@ -196,7 +196,7 @@ Versions: `requirements.txt` (Python) and `frontend/package.json` (JavaScript, e
 
 - **Branches:** `main` holds released work; `develop` collects finished stories; each story is built on a feature branch (for example `prakhar/l2-prompt-fix`) and merged by pull request after review. CI must pass before merging.
 - **Commits** name the work-plan story they belong to (`L2: ...`, `M7: ...`, `W8: ...`), so history maps to the plan.
-- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 16 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
+- **Who did what:** [docs/WORK_PLAN.md](docs/WORK_PLAN.md) lists every area's owner and story status; [docs/PROGRESS_AND_DECISIONS.md](docs/PROGRESS_AND_DECISIONS.md) records the timeline and the 17 decisions that shaped the project. AI-assisted work is labeled in commits and docs, and any reading of results by Claude Code is marked for teammate confirmation.
 
 | Team member | Area |
 | --- | --- |

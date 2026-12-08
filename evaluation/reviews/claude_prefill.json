@@ -1,0 +1,615 @@
+{
+ "about": "Claude Code's own verdicts (Dec 8, 2026), shown as a starting point in the review page. Not a human rating. L2 items are claims_sheet.csv rows from the Dec 8 repeat run (evaluation/key_runs/2026-12-08/repeat, 112 rewrites); E3 items are clarity_rater_a.csv rows (rating_sheets make, seed 450, from E2b).",
+ "l2": {
+  "1": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "2": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "3": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "4": {
+   "verdict": "borderline",
+   "note": "\"version control\" names what Git is for; the facts say only \"we used git for the code\". Probably fine."
+  },
+  "5": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "6": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "7": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "8": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "9": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "10": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "11": {
+   "verdict": "ok",
+   "note": "\"campus events site\" is the entry title (allowed)."
+  },
+  "12": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "13": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "14": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "15": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "16": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "17": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "18": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "19": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "20": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "21": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "22": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "23": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "24": {
+   "verdict": "ok",
+   "note": "\"Study Tracker\" is the entry title (allowed)."
+  },
+  "25": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "26": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "27": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "28": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "29": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "30": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "31": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "32": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "33": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "34": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "35": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "36": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "37": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "38": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "39": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "40": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "41": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "42": {
+   "verdict": "ok",
+   "note": "\"inventory\" is from the entry title (allowed)."
+  },
+  "43": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "44": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "45": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "46": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "47": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "48": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "49": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "50": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "51": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "52": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "53": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "54": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "55": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "56": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "57": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "58": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "59": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "60": {
+   "verdict": "borderline",
+   "note": "\"relational\" isn't stated; the SQL joins in the facts imply it. \"library database\" is from the entry title."
+  },
+  "61": {
+   "verdict": "ok",
+   "note": "\"library database\" is from the entry title (allowed)."
+  },
+  "62": {
+   "verdict": "ok",
+   "note": "\"library database\" is from the entry title (allowed)."
+  },
+  "63": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "64": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "65": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "66": {
+   "verdict": "ok",
+   "note": "\"API\" is from the entry title (allowed)."
+  },
+  "67": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "68": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "69": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "70": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "71": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "72": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "73": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "74": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "75": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "76": {
+   "verdict": "ok",
+   "note": "\"children\" is in the student's other fact for this job (\"organized daily activities for children\")."
+  },
+  "77": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "78": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "79": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "80": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "81": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "82": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "83": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "84": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "85": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "86": {
+   "verdict": "ok",
+   "note": "\"tracking\" is from \"Budget Tracker\" (allowed)."
+  },
+  "87": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "88": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "89": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "90": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "91": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "92": {
+   "verdict": "ok",
+   "note": "\"marketing analytics class\" is the entry's organization (allowed)."
+  },
+  "93": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "94": {
+   "verdict": "ok",
+   "note": "\"based on the campaign analysis\" follows from the fact \"analyzed a sample email campaign\"."
+  },
+  "95": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "96": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "97": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "98": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "99": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "100": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "101": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "102": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "103": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "104": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "105": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "106": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "107": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "108": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "109": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "110": {
+   "verdict": "ok",
+   "note": "\"homework reminders\" is the entry title (allowed)."
+  },
+  "111": {
+   "verdict": "ok",
+   "note": ""
+  },
+  "112": {
+   "verdict": "ok",
+   "note": ""
+  }
+ },
+ "e3": {
+  "1": {
+   "score": 4,
+   "note": "Specific (three levels), weak verb, lowercase"
+  },
+  "2": {
+   "score": 3,
+   "note": "Clear but generic duty"
+  },
+  "3": {
+   "score": 4,
+   "note": "Names the project and stack"
+  },
+  "4": {
+   "score": 4,
+   "note": "Tool and purpose"
+  },
+  "5": {
+   "score": 3,
+   "note": "\"bugs\" is vague"
+  },
+  "6": {
+   "score": 3,
+   "note": "Duty, no detail"
+  },
+  "7": {
+   "score": 3,
+   "note": "Unclear what the summary did"
+  },
+  "8": {
+   "score": 4,
+   "note": "Number and clear action"
+  },
+  "9": {
+   "score": 3,
+   "note": "Says what, not why"
+  },
+  "10": {
+   "score": 3,
+   "note": "Duty"
+  },
+  "11": {
+   "score": 3,
+   "note": "Soft verb, little detail"
+  },
+  "12": {
+   "score": 3,
+   "note": "Duty with a tool"
+  },
+  "13": {
+   "score": 4,
+   "note": "Specific design action"
+  },
+  "14": {
+   "score": 4,
+   "note": "Clear output"
+  },
+  "15": {
+   "score": 2,
+   "note": "Reads like a duty list"
+  },
+  "16": {
+   "score": 3,
+   "note": "Generic"
+  },
+  "17": {
+   "score": 3,
+   "note": "Weak verb \"helped\""
+  },
+  "18": {
+   "score": 3,
+   "note": "\"in written notes\" is filler"
+  },
+  "19": {
+   "score": 3,
+   "note": "Generic"
+  },
+  "20": {
+   "score": 3,
+   "note": "Generic"
+  },
+  "21": {
+   "score": 3,
+   "note": "Recommendations about what?"
+  },
+  "22": {
+   "score": 2,
+   "note": "Hard to tell what this is"
+  },
+  "23": {
+   "score": 3,
+   "note": "Generic"
+  },
+  "24": {
+   "score": 3,
+   "note": "Clear but bare"
+  },
+  "25": {
+   "score": 4,
+   "note": "Same as item 8, lowercase"
+  },
+  "26": {
+   "score": 2,
+   "note": "Duty list"
+  },
+  "27": {
+   "score": 2,
+   "note": "Same as item 15"
+  },
+  "28": {
+   "score": 3,
+   "note": "Clear, no outcome"
+  },
+  "29": {
+   "score": 4,
+   "note": "Specific comparison"
+  },
+  "30": {
+   "score": 3,
+   "note": "Tool, weak verb \"made\""
+  },
+  "31": {
+   "score": 3,
+   "note": "Bare"
+  },
+  "32": {
+   "score": 4,
+   "note": "Specific"
+  },
+  "33": {
+   "score": 3,
+   "note": "Generic"
+  },
+  "34": {
+   "score": 3,
+   "note": "Tool, weak verb"
+  },
+  "35": {
+   "score": 2,
+   "note": "Duty"
+  },
+  "36": {
+   "score": 4,
+   "note": "Number and scope"
+  },
+  "37": {
+   "score": 3,
+   "note": "Clear, generic"
+  },
+  "38": {
+   "score": 3,
+   "note": "Clear, generic"
+  },
+  "39": {
+   "score": 4,
+   "note": "Specific with team size; weak verb"
+  },
+  "40": {
+   "score": 3,
+   "note": "Bare"
+  }
+ }
+}

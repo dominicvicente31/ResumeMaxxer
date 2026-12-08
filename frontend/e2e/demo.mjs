@@ -14,7 +14,7 @@ import path from "node:path";
 const HERE = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Z]:)/, "$1");
 const SHOTS = path.join(HERE, "demo-shots");
 const DEMO_RESUME = path.join(HERE, "..", "..", "demo", "jordan_lee_resume.txt");
-const APP = "http://localhost:5173";
+const APP = process.env.E2E_APP || "http://localhost:5173"; // E2E_APP points it at another dev server
 const API = "http://localhost:8000";
 fs.mkdirSync(SHOTS, { recursive: true });
 

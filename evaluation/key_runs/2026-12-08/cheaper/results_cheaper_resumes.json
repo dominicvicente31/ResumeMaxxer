@@ -1,0 +1,1100 @@
+{
+  "example_01": {
+    "contact": {
+      "name": "Sample Student",
+      "email": "sample.student@example.edu",
+      "phone": "555-0100",
+      "links": [
+        "github.com/example"
+      ]
+    },
+    "education": [
+      {
+        "school": "Example State University",
+        "degree": "B.S. Computer Science",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Relevant coursework: Data Structures, Databases"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Tutor",
+        "organization": "Campus Learning Center",
+        "dates": "Jan 2025 - Present",
+        "facts": [
+          "helped students with intro programming homework",
+          "about 10 students a week",
+          "made practice problems in python"
+        ],
+        "bullets": [
+          "Tutored students in intro programming homework, supporting about 10 students a week.",
+          "Created practice problems in Python for students."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Course Planner",
+        "organization": "Databases class project",
+        "dates": "Fall 2025",
+        "facts": [
+          "made a website to plan class schedules with 3 teammates",
+          "used flask and a sqlite database",
+          "we used git for the code"
+        ],
+        "bullets": [
+          "Built a website to plan class schedules with 3 teammates using Flask and a SQLite database",
+          "Used Git for the code in a team project"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "SQL",
+      "Git"
+    ],
+    "other_sections": []
+  },
+  "example_02": {
+    "contact": {
+      "name": "Jordan Lee",
+      "email": "jordan.lee@example.edu",
+      "phone": "555-0102",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "North Valley University",
+        "degree": "B.S. Information Systems",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Statistics and database coursework"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Student Assistant",
+        "organization": "University Library",
+        "dates": "Sep 2025 - Present",
+        "facts": [
+          "organized circulation records",
+          "answered questions from students",
+          "used Excel filters and pivot tables"
+        ],
+        "bullets": [
+          "Organized circulation records for the University Library.",
+          "Answered questions from students as a Student Assistant at the University Library.",
+          "Used Excel filters and pivot tables to work with library data."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Book Trends Report",
+        "organization": "Analytics class",
+        "dates": "Spring 2026",
+        "facts": [
+          "cleaned a small CSV dataset",
+          "made charts in Tableau",
+          "presented findings to the class"
+        ],
+        "bullets": [
+          "Cleaned a small CSV dataset for the Book Trends Report in an Analytics class.",
+          "Created charts in Tableau to display findings from the Book Trends Report.",
+          "Presented findings from the Book Trends Report to the class."
+        ]
+      }
+    ],
+    "skills": [
+      "SQL",
+      "Excel",
+      "Tableau"
+    ],
+    "other_sections": []
+  },
+  "example_03": {
+    "contact": {
+      "name": "Maya Chen",
+      "email": "maya.chen@example.edu",
+      "phone": "555-0103",
+      "links": [
+        "github.com/mayachen"
+      ]
+    },
+    "education": [
+      {
+        "school": "Lakeview College",
+        "degree": "B.A. Digital Media",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Web design concentration"
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "Campus Events Site",
+        "organization": "Independent project",
+        "dates": "2025",
+        "facts": [
+          "built pages with React",
+          "styled components with CSS",
+          "added keyboard navigation",
+          "stored code in GitHub"
+        ],
+        "bullets": [
+          "Built Campus Events Site pages with React.",
+          "Styled React components with CSS.",
+          "Added keyboard navigation to the Campus Events Site.",
+          "Stored Campus Events Site code in GitHub."
+        ]
+      }
+    ],
+    "skills": [
+      "JavaScript",
+      "React",
+      "CSS",
+      "Git"
+    ],
+    "other_sections": []
+  },
+  "example_04": {
+    "contact": {
+      "name": "Alex Rivera",
+      "email": "alex.rivera@example.edu",
+      "phone": "555-0104",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Metro State",
+        "degree": "B.S. Cybersecurity",
+        "dates": "Jan 2024 - Dec 2027",
+        "details": "Network security coursework"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Help Desk Assistant",
+        "organization": "Metro State IT",
+        "dates": "Aug 2025 - Present",
+        "facts": [
+          "reset student passwords",
+          "recorded support tickets",
+          "escalated suspicious emails to supervisors"
+        ],
+        "bullets": [
+          "Reset student passwords as a Help Desk Assistant at Metro State IT.",
+          "Recorded support tickets as a Help Desk Assistant at Metro State IT.",
+          "Escalated suspicious emails to supervisors as a Help Desk Assistant at Metro State IT."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Home Lab",
+        "organization": "Security club",
+        "dates": "Fall 2025",
+        "facts": [
+          "configured a small virtual network",
+          "reviewed sample firewall logs",
+          "wrote notes about common phishing signs"
+        ],
+        "bullets": [
+          "Configured a small virtual network in a home lab environment with Security club",
+          "Reviewed sample firewall logs as part of home lab work",
+          "Wrote notes on common phishing signs"
+        ]
+      }
+    ],
+    "skills": [
+      "Networking",
+      "Linux",
+      "Wireshark"
+    ],
+    "other_sections": []
+  },
+  "example_05": {
+    "contact": {
+      "name": "Priya Shah",
+      "email": "priya.shah@example.edu",
+      "phone": "555-0105",
+      "links": [
+        "github.com/priyashah"
+      ]
+    },
+    "education": [
+      {
+        "school": "Riverside University",
+        "degree": "B.S. Computer Science",
+        "dates": "Aug 2022 - May 2026",
+        "details": "Software engineering major"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Teaching Assistant",
+        "organization": "Riverside University",
+        "dates": "Jan 2025 - May 2026",
+        "facts": [
+          "held weekly Java review sessions",
+          "graded object-oriented programming assignments",
+          "explained debugging strategies"
+        ],
+        "bullets": [
+          "Led weekly Java review sessions for Riverside University students.",
+          "Graded object-oriented programming assignments as a Teaching Assistant at Riverside University.",
+          "Explained debugging strategies to students in the course."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Study Tracker",
+        "organization": "Personal project",
+        "dates": "2025",
+        "facts": [
+          "created a Java desktop application",
+          "saved tasks in a local database",
+          "wrote tests for task filters"
+        ],
+        "bullets": [
+          "Created a Java desktop application for Study Tracker, a personal project.",
+          "Saved tasks in a local database.",
+          "Wrote tests for task filters."
+        ]
+      }
+    ],
+    "skills": [
+      "Java",
+      "JUnit",
+      "Git"
+    ],
+    "other_sections": []
+  },
+  "example_06": {
+    "contact": {
+      "name": "Sam Patel",
+      "email": "sam.patel@example.edu",
+      "phone": "555-0106",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Coastal Arts College",
+        "degree": "B.F.A. Interaction Design",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Human-centered design"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Design Volunteer",
+        "organization": "Community Food Network",
+        "dates": "Mar 2025 - Present",
+        "facts": [
+          "interviewed volunteers about signup problems",
+          "sketched a simpler signup flow",
+          "shared feedback with the website team"
+        ],
+        "bullets": [
+          "Interviewed volunteers about signup problems",
+          "Sketched a simpler signup flow",
+          "Shared feedback with the website team"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Transit App Prototype",
+        "organization": "Design studio",
+        "dates": "Fall 2025",
+        "facts": [
+          "made wireframes in Figma",
+          "tested two navigation ideas with classmates",
+          "revised the prototype after feedback"
+        ],
+        "bullets": [
+          "Created wireframes for a transit app prototype in Figma.",
+          "Tested two navigation ideas with classmates.",
+          "Revised the transit app prototype after receiving feedback."
+        ]
+      }
+    ],
+    "skills": [
+      "Figma",
+      "Wireframing",
+      "User research"
+    ],
+    "other_sections": []
+  },
+  "example_07": {
+    "contact": {
+      "name": "Noah Williams",
+      "email": "noah.williams@example.edu",
+      "phone": "555-0107",
+      "links": [
+        "github.com/noahw"
+      ]
+    },
+    "education": [
+      {
+        "school": "Pine State University",
+        "degree": "B.S. Computer Engineering",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Operating systems coursework"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Lab Assistant",
+        "organization": "Engineering Department",
+        "dates": "Sep 2024 - Present",
+        "facts": [
+          "prepared Linux workstations",
+          "wrote shell scripts to check lab machines",
+          "reported hardware and software problems"
+        ],
+        "bullets": [
+          "Prepared Linux workstations for lab use",
+          "Wrote shell scripts to check lab machines",
+          "Reported hardware and software problems"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Container Practice",
+        "organization": "Personal lab",
+        "dates": "2026",
+        "facts": [
+          "ran a small Flask app in Docker",
+          "wrote a README for setup steps",
+          "tested the app on a local Linux machine"
+        ],
+        "bullets": [
+          "Deployed a small Flask app in Docker in a personal lab environment.",
+          "Wrote a README covering setup steps for the project.",
+          "Tested the app on a local Linux machine."
+        ]
+      }
+    ],
+    "skills": [
+      "Linux",
+      "Bash",
+      "Python",
+      "Docker"
+    ],
+    "other_sections": []
+  },
+  "example_08": {
+    "contact": {
+      "name": "Emma Johnson",
+      "email": "emma.johnson@example.edu",
+      "phone": "555-0108",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Central College",
+        "degree": "B.B.A. Management Information Systems",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Business analytics minor"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Operations Assistant",
+        "organization": "Student Recreation Center",
+        "dates": "Jan 2025 - Present",
+        "facts": [
+          "tracked equipment requests",
+          "asked staff about recurring problems",
+          "updated a shared process document"
+        ],
+        "bullets": [
+          "Tracked equipment requests for the Student Recreation Center.",
+          "Asked staff about recurring problems at the Student Recreation Center.",
+          "Updated a shared process document."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Inventory Dashboard",
+        "organization": "MIS course",
+        "dates": "2025",
+        "facts": [
+          "combined two spreadsheets",
+          "created a basic Power BI dashboard",
+          "presented recommendations to four classmates"
+        ],
+        "bullets": [
+          "Combined two spreadsheets for an MIS course inventory dashboard project",
+          "Created a basic Power BI dashboard for an MIS course inventory project",
+          "Presented recommendations to four classmates on an MIS course inventory dashboard"
+        ]
+      }
+    ],
+    "skills": [
+      "Power BI",
+      "Excel",
+      "Requirements gathering"
+    ],
+    "other_sections": []
+  },
+  "example_09": {
+    "contact": {
+      "name": "Liam Brown",
+      "email": "liam.brown@example.edu",
+      "phone": "555-0109",
+      "links": [
+        "github.com/liamb"
+      ]
+    },
+    "education": [
+      {
+        "school": "Oak Ridge University",
+        "degree": "B.S. Software Development",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Mobile programming"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Peer Tutor",
+        "organization": "Oak Ridge University",
+        "dates": "Sep 2025 - Present",
+        "facts": [
+          "tutored students in introductory programming",
+          "helped debug Android Studio projects",
+          "made short practice exercises"
+        ],
+        "bullets": [
+          "Tutored students in introductory programming at Oak Ridge University.",
+          "Helped debug Android Studio projects for students as a Peer Tutor at Oak Ridge University.",
+          "Created short practice exercises for Peer Tutor sessions at Oak Ridge University."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Meal Planner App",
+        "organization": "Mobile development class",
+        "dates": "Spring 2026",
+        "facts": [
+          "built screens in Kotlin",
+          "called a public recipe API",
+          "tested the meal search flow on an emulator"
+        ],
+        "bullets": [
+          "Built Meal Planner app screens in Kotlin for a mobile development class.",
+          "Integrated a public recipe API into the Meal Planner app.",
+          "Tested the meal search flow on an emulator."
+        ]
+      }
+    ],
+    "skills": [
+      "Kotlin",
+      "Android Studio",
+      "REST APIs"
+    ],
+    "other_sections": []
+  },
+  "example_10": {
+    "contact": {
+      "name": "Olivia Martin",
+      "email": "olivia.martin@example.edu",
+      "phone": "555-0110",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Southwest Tech",
+        "degree": "B.S. Information Technology",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Quality assurance certificate"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Technology Assistant",
+        "organization": "Southwest Tech Library",
+        "dates": "Oct 2024 - Present",
+        "facts": [
+          "tested computer lab software after updates",
+          "recorded steps for repeat problems",
+          "helped students connect to the campus network"
+        ],
+        "bullets": [
+          "Tested computer lab software after updates at Southwest Tech Library.",
+          "Recorded steps for repeat problems as a Technology Assistant at Southwest Tech Library.",
+          "Helped students connect to the campus network at Southwest Tech Library."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Web Form Test Suite",
+        "organization": "QA class",
+        "dates": "2025",
+        "facts": [
+          "wrote manual test cases for a signup form",
+          "used Selenium for two browser checks",
+          "reported failures with screenshots"
+        ],
+        "bullets": [
+          "Wrote manual test cases for a signup form in a QA class project, Web Form Test Suite.",
+          "Used Selenium to run two browser checks.",
+          "Reported failures with screenshots."
+        ]
+      }
+    ],
+    "skills": [
+      "Selenium",
+      "Python",
+      "Test cases"
+    ],
+    "other_sections": []
+  },
+  "example_11": {
+    "contact": {
+      "name": "Ethan Davis",
+      "email": "ethan.davis@example.edu",
+      "phone": "555-0111",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Green Valley College",
+        "degree": "B.S. Data Science",
+        "dates": "Aug 2022 - May 2026",
+        "details": "Database systems and statistics"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Research Assistant",
+        "organization": "Green Valley College",
+        "dates": "May 2025 - Present",
+        "facts": [
+          "entered survey responses into a shared dataset",
+          "checked duplicate records",
+          "summarized missing responses for the research lead"
+        ],
+        "bullets": [
+          "Entered survey responses into a shared dataset as a Research Assistant at Green Valley College.",
+          "Checked duplicate records in the dataset.",
+          "Summarized missing responses for the research lead."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Library Database",
+        "organization": "Database systems class",
+        "dates": "Fall 2025",
+        "facts": [
+          "designed tables for books and borrowers",
+          "wrote SQL joins and aggregate queries",
+          "loaded sample data for testing"
+        ],
+        "bullets": [
+          "Designed relational tables for books and borrowers in a database systems class project.",
+          "Wrote SQL joins and aggregate queries for a library database project.",
+          "Loaded sample data for testing a library database project."
+        ]
+      }
+    ],
+    "skills": [
+      "SQL",
+      "PostgreSQL",
+      "Data cleaning"
+    ],
+    "other_sections": []
+  },
+  "example_12": {
+    "contact": {
+      "name": "Ava Wilson",
+      "email": "ava.wilson@example.edu",
+      "phone": "555-0112",
+      "links": [
+        "github.com/avawilson"
+      ]
+    },
+    "education": [
+      {
+        "school": "Easton University",
+        "degree": "B.A. English with Computer Science minor",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Professional writing"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Documentation Volunteer",
+        "organization": "Open Source Club",
+        "dates": "Jan 2025 - Present",
+        "facts": [
+          "rewrote setup instructions",
+          "asked contributors about confusing steps",
+          "added examples for new members"
+        ],
+        "bullets": [
+          "Rewrote setup instructions for the Open Source Club documentation",
+          "Asked contributors about confusing steps in the documentation",
+          "Added examples for new members"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "API Guide",
+        "organization": "Programming course",
+        "dates": "2025",
+        "facts": [
+          "documented endpoints for a class project",
+          "organized examples by task",
+          "checked commands with a test account"
+        ],
+        "bullets": [
+          "Documented endpoints for a class project in API Guide",
+          "Organized examples by task in API Guide",
+          "Checked commands with a test account in API Guide"
+        ]
+      }
+    ],
+    "skills": [
+      "Technical writing",
+      "Markdown",
+      "Python"
+    ],
+    "other_sections": []
+  },
+  "example_13": {
+    "contact": {
+      "name": "Lucas Garcia",
+      "email": "lucas.garcia@example.edu",
+      "phone": "555-0113",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Summit University",
+        "degree": "B.S. Applied Mathematics",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Machine learning coursework"
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "title": "House Price Model",
+        "organization": "Machine learning class",
+        "dates": "Fall 2025",
+        "facts": [
+          "removed missing values from a public dataset",
+          "trained a linear regression baseline",
+          "compared predicted and actual prices",
+          "described limitations in the report"
+        ],
+        "bullets": [
+          "Removed missing values from a public dataset for a house price model in a machine learning class.",
+          "Trained a linear regression baseline for house price prediction in a machine learning class.",
+          "Compared predicted and actual prices from the house price model.",
+          "Described the limitations of the house price model in the project report."
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "pandas",
+      "scikit-learn"
+    ],
+    "other_sections": []
+  },
+  "example_14": {
+    "contact": {
+      "name": "Sophia Taylor",
+      "email": "sophia.taylor@example.edu",
+      "phone": "555-0114",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Westfield University",
+        "degree": "B.S. Information Technology",
+        "dates": "Jan 2025 - Dec 2028",
+        "details": "Networking concentration"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Computer Lab Monitor",
+        "organization": "Westfield University",
+        "dates": "Aug 2025 - Present",
+        "facts": [
+          "helped users troubleshoot printer problems",
+          "logged incidents in a ticket system",
+          "followed a checklist before replacing equipment"
+        ],
+        "bullets": [
+          "Helped users troubleshoot printer problems in the Westfield University computer lab",
+          "Logged incidents in a ticket system as Computer Lab Monitor at Westfield University",
+          "Followed a checklist before replacing equipment"
+        ]
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Windows",
+      "Networking",
+      "Troubleshooting"
+    ],
+    "other_sections": []
+  },
+  "example_15": {
+    "contact": {
+      "name": "Henry Moore",
+      "email": "henry.moore@example.edu",
+      "phone": "555-0115",
+      "links": [
+        "github.com/henrymoore"
+      ]
+    },
+    "education": [
+      {
+        "school": "Digital Arts Institute",
+        "degree": "B.S. Game Programming",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Interactive media"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Camp Counselor",
+        "organization": "City Youth Program",
+        "dates": "Jun 2025 - Aug 2025",
+        "facts": [
+          "organized daily activities for children",
+          "explained rules clearly",
+          "kept attendance records"
+        ],
+        "bullets": [
+          "Organized daily activities for children as a Camp Counselor at City Youth Program.",
+          "Explained rules clearly to children at City Youth Program.",
+          "Kept attendance records as a Camp Counselor at City Youth Program."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Puzzle Platformer",
+        "organization": "Unity project",
+        "dates": "2026",
+        "facts": [
+          "implemented player movement in C#",
+          "created three puzzle levels",
+          "tested collisions and fixed bugs",
+          "worked with a classmate on art assets"
+        ],
+        "bullets": [
+          "Implemented player movement in C# for a Puzzle Platformer Unity project.",
+          "Created three puzzle levels for a Puzzle Platformer Unity project.",
+          "Tested collisions and fixed bugs in a Puzzle Platformer Unity project.",
+          "Collaborated with a classmate on art assets for a Puzzle Platformer Unity project."
+        ]
+      }
+    ],
+    "skills": [
+      "C#",
+      "Unity",
+      "Debugging"
+    ],
+    "other_sections": []
+  },
+  "example_16": {
+    "contact": {
+      "name": "Isabella Anderson",
+      "email": "isabella.anderson@example.edu",
+      "phone": "555-0116",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Franklin College",
+        "degree": "B.S. Computer Science and Economics",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Financial computing"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Cashier",
+        "organization": "Campus Market",
+        "dates": "Sep 2024 - Present",
+        "facts": [
+          "processed customer purchases",
+          "balanced the register at closing",
+          "protected customer payment information"
+        ],
+        "bullets": [
+          "Processed customer purchases as a cashier at Campus Market.",
+          "Balanced the register at closing at Campus Market.",
+          "Protected customer payment information while working as a cashier at Campus Market."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Budget Tracker",
+        "organization": "Personal project",
+        "dates": "2025",
+        "facts": [
+          "built a Python tool for monthly expenses",
+          "stored records in SQLite",
+          "added a category summary"
+        ],
+        "bullets": [
+          "Built a Python tool for tracking monthly expenses.",
+          "Stored expense records in SQLite.",
+          "Added a category summary to the expense tool."
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "SQL",
+      "SQLite"
+    ],
+    "other_sections": []
+  },
+  "example_17": {
+    "contact": {
+      "name": "Benjamin Thomas",
+      "email": "benjamin.thomas@example.edu",
+      "phone": "555-0117",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "Hillside University",
+        "degree": "B.A. Marketing",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Digital analytics"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Marketing Volunteer",
+        "organization": "Student Entrepreneurship Club",
+        "dates": "Jan 2025 - Present",
+        "facts": [
+          "scheduled social media posts",
+          "tracked clicks in a spreadsheet",
+          "compared engagement between two post formats"
+        ],
+        "bullets": [
+          "Compared engagement between two post formats as part of volunteer marketing work with the Student Entrepreneurship Club",
+          "Tracked clicks in a spreadsheet while volunteering as a Marketing Volunteer for the Student Entrepreneurship Club",
+          "Scheduled social media posts as a Marketing Volunteer for the Student Entrepreneurship Club"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Campaign Report",
+        "organization": "Marketing analytics class",
+        "dates": "Spring 2026",
+        "facts": [
+          "analyzed a sample email campaign",
+          "calculated open and click rates",
+          "presented two recommendations"
+        ],
+        "bullets": [
+          "Analyzed a sample email campaign in a marketing analytics class.",
+          "Calculated open and click rates for the sample email campaign.",
+          "Presented two recommendations based on the campaign analysis."
+        ]
+      }
+    ],
+    "skills": [
+      "Excel",
+      "Google Analytics",
+      "Data visualization"
+    ],
+    "other_sections": []
+  },
+  "example_18": {
+    "contact": {
+      "name": "Charlotte Jackson",
+      "email": "charlotte.jackson@example.edu",
+      "phone": "555-0118",
+      "links": [
+        "github.com/charjackson"
+      ]
+    },
+    "education": [
+      {
+        "school": "Technical State",
+        "degree": "B.S. Electrical Engineering",
+        "dates": "Aug 2023 - May 2027",
+        "details": "Embedded systems"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Engineering Lab Assistant",
+        "organization": "Technical State",
+        "dates": "Sep 2025 - Present",
+        "facts": [
+          "prepared circuit components for labs",
+          "helped students read multimeter values",
+          "documented equipment issues"
+        ],
+        "bullets": [
+          "Prepared circuit components for labs",
+          "Helped students read multimeter values",
+          "Documented equipment issues"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Temperature Monitor",
+        "organization": "Embedded systems class",
+        "dates": "Fall 2025",
+        "facts": [
+          "programmed an Arduino",
+          "read temperature sensor values",
+          "displayed readings on a small screen",
+          "recorded test results"
+        ],
+        "bullets": [
+          "Programmed an Arduino for the Temperature Monitor project in an embedded systems class.",
+          "Read temperature sensor values in the Temperature Monitor project.",
+          "Displayed temperature readings on a small screen.",
+          "Recorded test results for the Temperature Monitor project."
+        ]
+      }
+    ],
+    "skills": [
+      "C",
+      "Arduino",
+      "Embedded systems"
+    ],
+    "other_sections": []
+  },
+  "example_19": {
+    "contact": {
+      "name": "Daniel White",
+      "email": "daniel.white@example.edu",
+      "phone": "555-0119",
+      "links": []
+    },
+    "education": [
+      {
+        "school": "City University",
+        "degree": "B.S. Computer Information Systems",
+        "dates": "Aug 2024 - May 2028",
+        "details": "Web technologies"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Volunteer Coordinator",
+        "organization": "Neighborhood Pantry",
+        "dates": "May 2025 - Present",
+        "facts": [
+          "organized volunteer signups",
+          "updated donor contact records",
+          "showed volunteers how to use the scheduling site"
+        ],
+        "bullets": [
+          "Updated donor contact records as Volunteer Coordinator at Neighborhood Pantry.",
+          "Demonstrated to volunteers how to use the scheduling site.",
+          "Organized volunteer signups as Volunteer Coordinator at Neighborhood Pantry."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Pantry Website Update",
+        "organization": "Volunteer project",
+        "dates": "2025",
+        "facts": [
+          "updated event information in WordPress",
+          "fixed broken links",
+          "checked the pages on a phone"
+        ],
+        "bullets": [
+          "Updated event information on the Pantry Website using WordPress.",
+          "Fixed broken links on the Pantry Website.",
+          "Checked Pantry Website pages on a phone."
+        ]
+      }
+    ],
+    "skills": [
+      "WordPress",
+      "Excel",
+      "HTML"
+    ],
+    "other_sections": []
+  },
+  "example_20": {
+    "contact": {
+      "name": "Grace Harris",
+      "email": "grace.harris@example.edu",
+      "phone": "555-0120",
+      "links": [
+        "github.com/graceharris"
+      ]
+    },
+    "education": [
+      {
+        "school": "Riverbend Community College",
+        "degree": "A.S. Computer Science",
+        "dates": "Aug 2025 - May 2027",
+        "details": "Programming fundamentals"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Retail Associate",
+        "organization": "Campus Bookstore",
+        "dates": "Aug 2025 - Present",
+        "facts": [
+          "helped customers find course materials",
+          "trained two new employees",
+          "updated shelf inventory"
+        ],
+        "bullets": [
+          "Helped customers locate course materials at the Campus Bookstore.",
+          "Trained two new employees as a Retail Associate at the Campus Bookstore.",
+          "Updated shelf inventory at the Campus Bookstore."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "Homework Reminder",
+        "organization": "Intro programming class",
+        "dates": "2026",
+        "facts": [
+          "made a command-line Python program",
+          "stored reminders in a JSON file",
+          "tested adding and deleting reminders"
+        ],
+        "bullets": [
+          "Built a command-line Python program for managing homework reminders.",
+          "Stored reminders in a JSON file.",
+          "Tested adding and deleting reminders."
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JSON",
+      "Git"
+    ],
+    "other_sections": []
+  }
+}

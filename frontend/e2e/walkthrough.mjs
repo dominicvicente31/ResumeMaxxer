@@ -17,7 +17,7 @@ const SHOTS = path.join(HERE, "shots");
 const FIXTURES = path.join(HERE, "fixtures");
 const WITH_KEY = process.env.E2E_EXPECT_KEY === "1";
 fs.mkdirSync(SHOTS, { recursive: true });
-const APP = "http://localhost:5173";
+const APP = process.env.E2E_APP || "http://localhost:5173"; // E2E_APP points it at another dev server
 const JD = "Data analyst intern. Write SQL queries, build Tableau dashboards, clean spreadsheets, and present findings to business partners.";
 const file = (name) => path.join(FIXTURES, name);
 

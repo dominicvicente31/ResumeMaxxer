@@ -97,9 +97,13 @@ On real rewrites it flags 39 of 112 bullets in E2 (35%, before the prompt fix; i
 
 **Hand-read sheet:** `python -m evaluation.claim_review make` writes `evaluation/ratings/claims/claims_sheet.csv`: all 111 E2b bullets with their facts, a blank `verdict` column (ok, borderline, invented), and no automatic flags shown. `claim_review check` then reports the invented rate and how many invented bullets each check caught. `make --judge` (about $0.40) adds the model judge to the key, which is item 3 below and the L4 measurement on real rewrites.
 
+## Repeat run (Dec 8, E6)
+
+Same prompts, run again: `evaluation/key_runs/2026-12-08/repeat/` (77 calls, 0 errors). 112 rewritten bullets; 91 (81%) are within 80% similarity of one of their facts (E2b: 78%). Clarity 0.626 to 0.667, as in E2b. Automatic checks on the 112: the model judge flagged none, the rules none, and added words one ("Used Git for version control of the project code"). Claude Code's read finds no invented claim and 2 borderline rows (the same two kinds as E2b: "version control", "relational tables"). The near-zero rate holds over two runs.
+
 ## What is left for L2 to be done
 
-1. A teammate fills `evaluation/ratings/claims/claims_sheet.csv` (the 111 E2b bullets against their facts) and runs `python -m evaluation.claim_review check`. The story asks for a hand read; the 3 borderline rows from the first read are among them.
+1. The reviewer reads the 112 repeat-run bullets against their facts in the review page (`python -m evaluation.review_page make`, then `import`). The story asks for a hand read; the 3 borderline rows from the first read are among them.
 2. Repeat the run once more (E6) after the last prompt change, to check the near-zero rate holds. One run is a sample, not a guarantee.
 3. About $0.40 in calls: `python -m evaluation.claim_review make --judge` puts the model judge next to the free checks, for comparison with the hand read (also L4). `python -m evaluation.key_runs` does this with the E6 repeat.
 4. Decide with the team whether to keep the strict prompt given the smaller clarity gain.
