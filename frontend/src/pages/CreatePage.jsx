@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Arrow from "../components/Arrow.jsx";
 import DownloadMenu from "../components/DownloadMenu.jsx";
 import { useUpload } from "../context/UploadContext.jsx";
 import { MIN_JOB_DESCRIPTION_CHARS, checkBullet, draftResume, resumeAsText } from "../api/client.js";
@@ -460,8 +461,8 @@ export default function CreatePage() {
 
         {error && <p className="notice error">{error}</p>}
         <div className="actions">
-          <button type="submit" className="button primary" disabled={busy || missing.length > 0} aria-describedby="build-help">
-            {busy ? "Building your resume…" : "Build resume"}
+          <button type="submit" className="button primary cta" disabled={busy || missing.length > 0} aria-describedby="build-help">
+            {busy ? "Building your resume…" : "Build resume"} <Arrow />
           </button>
           <span id="build-help" className="field-help" role="status">
             {busy

@@ -35,12 +35,26 @@ function useFocusOnRouteChange(mainRef) {
   }, [pathname, mainRef]);
 }
 
+/** True while the page is scrolled to (near) the top. */
+function useAtTop() {
+  const [atTop, setAtTop] = useState(() => window.scrollY < 24);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return atTop;
+}
+
 export default function Layout() {
   const [status, setStatus] = useState(null);
   const [offline, setOffline] = useState(false);
   const mainRef = useRef(null);
   const { pathname } = useLocation();
+  const atTop = useAtTop();
   useFocusOnRouteChange(mainRef);
+  const home = pathname === "/";
 
   useEffect(() => {
     if (USING_MOCK) return;
@@ -58,8 +72,9 @@ export default function Layout() {
   return (
     <div className="app">
       <a href="#main" className="skip-link">Skip to content</a>
-      <header className="topbar">
-        <NavLink to="/" className="brand">Resume Maxxer</NavLink>
+      {/* On the home page, at the top, the header joins the hero into one dark card. */}
+      <header className={`topbar${home && atTop && !banner ? " joined" : ""}`}>
+        <NavLink to="/" className="brand"><strong>Resume</strong> Maxxer</NavLink>
         <nav aria-label="Main">
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/upload">Upload</NavLink>
@@ -69,7 +84,7 @@ export default function Layout() {
         </nav>
       </header>
       {banner && <div className="mock-banner" role="status">{banner}</div>}
-      <main className="content" id="main" ref={mainRef} tabIndex={-1}>
+      <main className={`content${home ? " home" : ""}${home && banner ? " with-banner" : ""}`} id="main" ref={mainRef} tabIndex={-1}>
         <ErrorBoundary key={pathname}>
           <Outlet />
         </ErrorBoundary>
