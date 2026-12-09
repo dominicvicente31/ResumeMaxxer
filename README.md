@@ -45,7 +45,7 @@ Then open http://localhost:5173, choose **Upload**, add a resume (try `demo/jord
 
 ### LLM setup
 
-The app uses Claude through the Anthropic SDK. In `.env`, replace the placeholder `ANTHROPIC_API_KEY=sk-ant-REPLACE_ME` with your key (the placeholder counts as no key). Only the server reads it; the key never reaches the browser. `.env` is git-ignored; never commit a key. The model defaults to `claude-opus-5-5`; set `RESUME_MAXXER_MODEL` to use another.
+The app uses Claude through the Anthropic SDK. In `.env`, replace the placeholder `ANTHROPIC_API_KEY=sk-ant-REPLACE_ME` with your key (the placeholder counts as no key). Only the server reads it; the key never reaches the browser. `.env` is git-ignored; never commit a key. The model defaults to `claude-opus-5-5`; set `RESUME_MAXXER_MODEL` to use another. Use is capped at 150 model calls and 1,000,000 tokens a day by default (an evaluation is 3 to 5 calls); past that, model features say so instead of calling the API. Change the caps with `RESUME_MAXXER_MAX_CALLS_PER_DAY` and `RESUME_MAXXER_MAX_TOKENS_PER_DAY` (0 means no limit).
 
 Resume text is sent to the Anthropic API when a key is set. Tell anyone whose resume you test with.
 

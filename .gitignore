@@ -33,3 +33,6 @@ evaluation/openresume/package-lock.json
 evaluation/openresume/openresume_parse.cjs
 evaluation/resume_parser/node_modules/
 evaluation/resume_parser/package-lock.json
+
+# Daily Claude API usage counter (llm.daily_limits)
+.api_usage/
