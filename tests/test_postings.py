@@ -72,8 +72,9 @@ def test_write_saves_one_txt_per_posting_and_a_manifest(tmp_path):
 
 
 def test_fetch_needs_a_key(monkeypatch):
-    monkeypatch.delenv("USAJOBS_API_KEY", raising=False)
-    monkeypatch.delenv("USAJOBS_EMAIL", raising=False)
+    # Empty, not unset: main() loads .env, which never overrides a variable already set.
+    monkeypatch.setenv("USAJOBS_API_KEY", "")
+    monkeypatch.setenv("USAJOBS_EMAIL", "")
     with pytest.raises(SystemExit):
         fetch_postings.main([])
 

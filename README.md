@@ -45,7 +45,7 @@ Then open http://localhost:5173, choose **Upload**, add a resume (try `demo/jord
 
 ### LLM setup
 
-The app uses Claude through the Anthropic SDK. In `.env`, replace the placeholder `ANTHROPIC_API_KEY=sk-ant-REPLACE_ME` with your key (the placeholder counts as no key). Only the server reads it; the key never reaches the browser. `.env` is git-ignored; never commit a key. The model defaults to `claude-opus-5-5`; set `RESUME_MAXXER_MODEL` to use another.
+The app uses Claude through the Anthropic SDK. In `.env`, replace the placeholder `ANTHROPIC_API_KEY=sk-ant-REPLACE_ME` with your key (the placeholder counts as no key). Only the server reads it; the key never reaches the browser. `.env` is git-ignored; never commit a key. The model defaults to `claude-opus-5-5`; set `RESUME_MAXXER_MODEL` to use another. Use is capped at 150 model calls and 1,000,000 tokens a day by default (an evaluation is 3 to 5 calls); past that, model features say so instead of calling the API. Change the caps with `RESUME_MAXXER_MAX_CALLS_PER_DAY` and `RESUME_MAXXER_MAX_TOKENS_PER_DAY` (0 means no limit).
 
 Resume text is sent to the Anthropic API when a key is set. Tell anyone whose resume you test with.
 
@@ -156,7 +156,7 @@ The test plan (`evaluation/run_eval.py`) scores 20 synthetic resume/job pairs (`
 
 p-values are paired Wilcoxon signed-rank tests (`evaluation/make_charts.py`).
 
-**What this shows.** The first prompt made bullets clearer, but about a quarter of rewrites added purposes or outcomes the student never stated, which the rule-based guard (only numbers and names) could not see. The stricter prompt removed those at the cost of a smaller clarity gain; we kept it because truthfulness is the core promise. On a labeled set of 40 bullets, the rule-based guard caught 100% of planted numbers and tools but 0% of plain-word claims, while the LLM judge caught 20 of 20. The "first read" counts were done by Claude Code and are queued for a teammate to confirm; human ratings (E3, E4, E9) are the main open item.
+**What this shows.** The first prompt made bullets clearer, but about a quarter of rewrites added purposes or outcomes the student never stated, which the rule-based guard (only numbers and names) could not see. The stricter prompt removed those at the cost of a smaller clarity gain; we kept it because truthfulness is the core promise. On a labeled set of 40 bullets, the rule-based guard caught 100% of planted numbers and tools but 0% of plain-word claims, while the LLM judge caught 20 of 20. The "first read" counts were done by Claude Code and are queued for a teammate to confirm; confirming that read (E4) is the main open item. Human clarity and alignment ratings (E3, E9) were dropped, so those scores have no human check.
 
 | Clarity per case, E2 | Clarity per case, E2b |
 | --- | --- |

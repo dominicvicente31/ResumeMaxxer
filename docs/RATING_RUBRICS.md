@@ -1,6 +1,10 @@
 # Rating rubrics (E3, E4, E9)
 
+**Dec 12: E3, E9 and L5 were dropped from scope** (no second rater). Only E4 is still collected, through the review page; the other rubrics stay below for reference.
+
 For teammates filling in the sheets made by `python -m evaluation.rating_sheets make`. Each rater fills in only their own three files in `evaluation/ratings/` (`*_rater_a.csv` and so on), alone, without talking about items until everyone is done. Don't open the `key_*.csv` files. When all sheets are filled in, run `python -m evaluation.rating_sheets agree`.
+
+**Easier: the review page.** `python -m evaluation.review_page make` writes `evaluation/ratings/review.html`. Open it in a browser and work through the tabs: L2/E4 (does each rewrite say only what the student said) and T4 (export look). Progress is saved in your browser. Click Download results, then record it under your own letter: `python -m evaluation.review_page import review_results.json --rater a` (the next person uses `b`, then `c`). The L2/E4 answers start as Claude Code's, marked in yellow, and you keep or change each one.
 
 ## Clarity (E3): `clarity_<rater>.csv`, 1 to 5
 

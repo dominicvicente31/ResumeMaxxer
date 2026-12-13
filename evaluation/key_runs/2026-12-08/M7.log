@@ -1,0 +1,125 @@
+{
+  "provider": "anthropic",
+  "source": "data\\job_postings",
+  "minimum_now": 100,
+  "by_cut": {
+    "25": {
+      "mean_abs_diff_from_full": null,
+      "unscorable": 10
+    },
+    "50": {
+      "mean_abs_diff_from_full": null,
+      "unscorable": 10
+    },
+    "100": {
+      "mean_abs_diff_from_full": 1,
+      "unscorable": 9
+    },
+    "200": {
+      "mean_abs_diff_from_full": 0.3333333333333333,
+      "unscorable": 7
+    }
+  },
+  "rows": [
+    {
+      "full_length": 9254,
+      "full": 27,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 4149,
+      "full": 22,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 4458,
+      "full": 14,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 7129,
+      "full": 4,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": 4
+      }
+    },
+    {
+      "full_length": 5010,
+      "full": 16,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 2969,
+      "full": 3,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": 3
+      }
+    },
+    {
+      "full_length": 3591,
+      "full": 28,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 4881,
+      "full": 20,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    },
+    {
+      "full_length": 5259,
+      "full": 4,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": 3,
+        "200": 3
+      }
+    },
+    {
+      "full_length": 6237,
+      "full": 46,
+      "cuts": {
+        "25": -1,
+        "50": -1,
+        "100": -1,
+        "200": -1
+      }
+    }
+  ]
+}

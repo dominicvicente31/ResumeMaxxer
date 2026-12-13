@@ -1,0 +1,8 @@
+{
+  "name": "resume-parser-ats-check",
+  "private": true,
+  "description": "Runs the open-source resume-parser package on one Word file for evaluation/ats_check.py (T6)",
+  "dependencies": {
+    "resume-parser": "1.1.0"
+  }
+}

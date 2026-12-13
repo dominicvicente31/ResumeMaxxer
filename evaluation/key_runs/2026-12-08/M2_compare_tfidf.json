@@ -1,0 +1,96 @@
+{
+  "cases": {
+    "example_01": {
+      "untrained": 0.04838493259732134,
+      "trained": 0.011279414639821735
+    },
+    "example_02": {
+      "untrained": 0.021405144208688536,
+      "trained": 0.03572847881209637
+    },
+    "example_03": {
+      "untrained": 0.09775586965901271,
+      "trained": 0.09032681186841651
+    },
+    "example_04": {
+      "untrained": 0.033099177850158326,
+      "trained": 0.1920775609550576
+    },
+    "example_05": {
+      "untrained": 0.10311883525929909,
+      "trained": 0.27119817640359745
+    },
+    "example_06": {
+      "untrained": 0.1481891010683886,
+      "trained": 0.3186154569481521
+    },
+    "example_07": {
+      "untrained": 0.06633707604445993,
+      "trained": 0.1013250682737185
+    },
+    "example_08": {
+      "untrained": 0.04242801703999911,
+      "trained": 0.08177151844575514
+    },
+    "example_09": {
+      "untrained": 0.09029499784021326,
+      "trained": 0.04214679919955694
+    },
+    "example_10": {
+      "untrained": 0.1323957503501282,
+      "trained": 0.582155686668385
+    },
+    "example_11": {
+      "untrained": 0.08829618879068811,
+      "trained": 0.2551005236069796
+    },
+    "example_12": {
+      "untrained": 0.07826661484097897,
+      "trained": 0.15280641108955267
+    },
+    "example_13": {
+      "untrained": 0.10657887175806115,
+      "trained": 0.4368208413823299
+    },
+    "example_14": {
+      "untrained": 0.02833312958314045,
+      "trained": 0.17474942889971717
+    },
+    "example_15": {
+      "untrained": 0.04224532769969168,
+      "trained": 0.0
+    },
+    "example_16": {
+      "untrained": 0.02219320504586037,
+      "trained": 0.054998025081368876
+    },
+    "example_17": {
+      "untrained": 0.07283479636309109,
+      "trained": 0.20218753273595125
+    },
+    "example_18": {
+      "untrained": 0.12477893803300968,
+      "trained": 0.18731765126020605
+    },
+    "example_19": {
+      "untrained": 0.00942834014732477,
+      "trained": 0.0
+    },
+    "example_20": {
+      "untrained": 0.0,
+      "trained": 0.0
+    }
+  },
+  "untrained": {
+    "mean_matched": 0.06781821570897577,
+    "mean_mismatched": 0.006074821349356342,
+    "best_threshold": 0.021405144208688536,
+    "youden_j": 0.8157894736842105
+  },
+  "trained": {
+    "mean_matched": 0.15953026931353315,
+    "mean_mismatched": 0.021098116410669367,
+    "best_threshold": 0.03572847881209637,
+    "youden_j": 0.5842105263157895
+  }
+}

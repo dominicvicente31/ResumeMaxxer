@@ -40,7 +40,7 @@ Write down where it came from and its license or terms of use in this file, so t
 
 | Source | What | Added by | Terms |
 | --- | --- | --- | --- |
-| USAJOBS Search API (`data.usajobs.gov`), hiring paths `student` and `graduates` | Federal student and recent-graduate job announcements, as plain text | _Add your name and the date when you run it_ | OPM "Public Data": copying, storing, analyzing and redistributing are allowed; attribution to USAJOBS is encouraged; do not present it as official. https://developer.usajobs.gov/guides/terms-of-service |
+| USAJOBS Search API (`data.usajobs.gov`), hiring paths `student` and `graduates` | Federal student and recent-graduate job announcements, as plain text | Dominic Vicente, Dec 8, 2026 (150 postings) | OPM "Public Data": copying, storing, analyzing and redistributing are allowed; attribution to USAJOBS is encouraged; do not present it as official. https://developer.usajobs.gov/guides/terms-of-service |
 | The Muse public jobs API (`themuse.com/api/public/jobs`), levels Entry Level and Internship | Private-sector entry-level and internship postings, as plain text | _Add your name and the date when you run it_ | **To be confirmed by whoever runs it**: read https://www.themuse.com/developers/api/v2 and record whether storing and redistributing postings is allowed. If not, keep the files local and commit only the trained model. |
 
 ## Hand-labeled resumes for parser scoring (T1)

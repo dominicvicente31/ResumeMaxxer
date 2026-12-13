@@ -281,6 +281,9 @@ def _main_muse(target: int, out: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    from dotenv import load_dotenv
+
+    load_dotenv()  # keys live in .env, as for the rest of the app
     args = argparse.ArgumentParser(description="Fetch entry-level postings from USAJOBS or The Muse (M1).")
     args.add_argument("--source", choices=sorted(SOURCES), default="usajobs")
     args.add_argument("--target", type=int, default=100, help="how many postings to keep")

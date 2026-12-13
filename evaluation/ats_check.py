@@ -17,9 +17,12 @@ Readers:
   reading order and in a shape a parser can split, nothing more.
 - --command: any parser that takes a file path and prints JSON to stdout,
   shaped like {"name", "email", "phone", "skills": [...],
-  "experience": [{"title", "organization", "dates"}]}. Missing keys count as
-  wrong. evaluation/openresume/ wraps OpenResume's parser this way (PDF only):
+  "experience": [{"title", "organization", "dates"}]}, or "experience_text"
+  (the Experience section as text) for a parser that doesn't split jobs.
+  Missing keys count as wrong. evaluation/openresume/ wraps OpenResume's parser this way (PDF only):
   --formats pdf --command "node evaluation/openresume/openresume_parse.cjs {file}"
+  evaluation/resume_parser/ wraps the resume-parser npm package (Word files):
+  --formats docx --command "node evaluation/resume_parser/parse.js {file}"
 
 Comparison is case-insensitive and ignores spaces and punctuation at the ends,
 so "B.S." and "b.s" match but a missing or extra word does not.
@@ -76,19 +79,38 @@ def read_with_command(command: str):
     return read
 
 
+def _in_section(section: str, values: list[str]) -> bool:
+    """Every value appears in the section text (case and spacing ignored)."""
+    text = " ".join(section.lower().split())
+    return all(" ".join(v.lower().split()) in text for v in values)
+
+
 def check(found: dict, expected: Resume) -> dict[str, bool]:
-    """Which ATS fields came back right."""
-    jobs = [j if isinstance(j, dict) else {} for j in found.get("experience") or []]
-    column = lambda key: [_norm(str(j.get(key, ""))) for j in jobs]
-    return {
+    """Which ATS fields came back right.
+
+    A parser that returns jobs (`experience`: title, organization, dates) is
+    checked field by field. One that only returns the Experience section as
+    text (`experience_text`) is checked more weakly: each job's title,
+    employer and dates must land in that section, not elsewhere or nowhere.
+    """
+    fields = {
         "name": _norm(str(found.get("name", ""))) == _norm(expected.contact.name),
         "email": _norm(str(found.get("email", ""))) == _norm(expected.contact.email),
         "phone": _norm(str(found.get("phone", ""))) == _norm(expected.contact.phone),
         "skills": [_norm(str(s)) for s in found.get("skills") or []] == [_norm(s) for s in expected.skills],
-        "job_titles": column("title") == [_norm(e.title) for e in expected.experience],
-        "employers": column("organization") == [_norm(e.organization) for e in expected.experience],
-        "job_dates": column("dates") == [_norm(e.dates) for e in expected.experience],
     }
+    if "experience" not in found and "experience_text" in found:
+        section = str(found.get("experience_text") or "")
+        return {**fields,
+                "job_titles": _in_section(section, [e.title for e in expected.experience]),
+                "employers": _in_section(section, [e.organization for e in expected.experience]),
+                "job_dates": _in_section(section, [e.dates for e in expected.experience])}
+    jobs = [j if isinstance(j, dict) else {} for j in found.get("experience") or []]
+    column = lambda key: [_norm(str(j.get(key, ""))) for j in jobs]
+    return {**fields,
+            "job_titles": column("title") == [_norm(e.title) for e in expected.experience],
+            "employers": column("organization") == [_norm(e.organization) for e in expected.experience],
+            "job_dates": column("dates") == [_norm(e.dates) for e in expected.experience]}
 
 
 FORMATS = ("docx", "pdf")

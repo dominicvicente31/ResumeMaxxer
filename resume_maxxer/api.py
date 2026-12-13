@@ -52,6 +52,8 @@ def status() -> dict:
         "model": llm._model(),
         "minJobDescriptionChars": llm.MIN_JOB_DESCRIPTION_CHARS,
         "maxUploadBytes": MAX_UPLOAD_BYTES,
+        "dailyLimit": llm.daily_limits(),  # 0 = no limit; counts, never the key
+        "usedToday": llm.usage_today(),
     }
 
 

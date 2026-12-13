@@ -143,3 +143,17 @@ def test_ats_check_command_reader_counts_bad_output_as_wrong(tmp_path):
     read = ats_check.read_with_command(f'"{sys.executable}" "{script}" {{file}}')
     rows = ats_check.run(read)
     assert not any(row["name"] for row in rows)
+
+
+def test_ats_check_section_text_mode():
+    """A parser that only returns the Experience section as text is checked section by section."""
+    from evaluation import ats_check
+    from resume_maxxer.models import Contact, Entry, Resume
+
+    expected = Resume(contact=Contact(name="Ana Diaz", email="ana@example.edu", phone="555-123-4567"),
+                      experience=[Entry(title="Tutor", organization="Learning Center", dates="2025")], skills=["Python"])
+    found = {"name": "Ana Diaz", "email": "ana@example.edu", "phone": "", "skills": ["Python"],
+             "experience_text": "Tutor 2025\nLearning Center\nhelped students"}
+    result = ats_check.check(found, expected)
+    assert result["job_titles"] and result["employers"] and result["job_dates"] and not result["phone"]
+    assert not ats_check.check({**found, "experience_text": "Learning Center"}, expected)["job_titles"]

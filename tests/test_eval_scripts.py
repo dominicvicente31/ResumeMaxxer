@@ -75,6 +75,18 @@ def test_rating_sheets_round_trip(no_llm, tmp_path, monkeypatch):
     assert "rater_a~rater_b" in report["clarity"]["between_raters_spearman"]
 
 
+def test_rating_sheets_label_the_run_not_the_shell(no_llm, tmp_path, monkeypatch):
+    """Sheets made without a key from a real run still say the bullets came from that run's provider."""
+    monkeypatch.setattr(rating_sheets, "RATINGS_DIR", tmp_path / "ratings")
+    results = tmp_path / "results_x.csv"
+    results.write_text("case,provider,alignment_after\nexample_01,anthropic,70\n", encoding="utf-8")
+    assert rating_sheets._run_provider(results) == "anthropic"
+    assert rating_sheets._run_provider(None) is None
+    rating_sheets.make(results)
+    readme = (tmp_path / "ratings" / "README.md").read_text(encoding="utf-8")
+    assert "provider: anthropic, run results_x.csv" in readme
+
+
 # --- L5 advice review, L6 run comparison ---
 
 

@@ -21,9 +21,12 @@ from __future__ import annotations
 
 import contextlib
 import contextvars
+import datetime
 import json
 import logging
 import os
+import threading
+from pathlib import Path
 
 import anthropic
 from dotenv import load_dotenv
@@ -211,6 +214,63 @@ def estimate_cost(usage: dict) -> float | None:
     return (usage["inputTokens"] * price_in + usage["outputTokens"] * price_out) / 1_000_000
 
 
+# --- daily cap on Claude API use ---------------------------------------------
+# One counter per day, in a small file so the API server and the evaluation
+# scripts share it. Stand-in replies don't count. 0 means no limit.
+
+DEFAULT_MAX_CALLS_PER_DAY = 150  # about 30 evaluations, or two evaluation runs
+DEFAULT_MAX_TOKENS_PER_DAY = 1_000_000  # input plus output
+USAGE_DIR = Path(__file__).parent.parent / ".api_usage"
+_usage_lock = threading.Lock()
+
+
+def _limit(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.environ.get(name, "").strip() or default))
+    except ValueError:
+        return default
+
+
+def daily_limits() -> dict:
+    return {"calls": _limit("RESUME_MAXXER_MAX_CALLS_PER_DAY", DEFAULT_MAX_CALLS_PER_DAY),
+            "tokens": _limit("RESUME_MAXXER_MAX_TOKENS_PER_DAY", DEFAULT_MAX_TOKENS_PER_DAY)}
+
+
+def _usage_file() -> Path:
+    return USAGE_DIR / f"{datetime.date.today().isoformat()}.json"
+
+
+def usage_today() -> dict:
+    """Claude API calls and tokens used today (local date)."""
+    try:
+        return {"calls": 0, "tokens": 0, **json.loads(_usage_file().read_text(encoding="utf-8"))}
+    except (OSError, ValueError):
+        return {"calls": 0, "tokens": 0}
+
+
+def _write_usage(usage: dict) -> None:
+    USAGE_DIR.mkdir(exist_ok=True)
+    _usage_file().write_text(json.dumps(usage), encoding="utf-8")
+
+
+def _reserve_call() -> None:
+    """Count one call against today's cap, or raise LLMError if the cap is reached."""
+    with _usage_lock:
+        used, limits = usage_today(), daily_limits()
+        if (limits["calls"] and used["calls"] >= limits["calls"]) or (limits["tokens"] and used["tokens"] >= limits["tokens"]):
+            log.warning("Daily Claude API cap reached: %s used, limits %s", used, limits)
+            raise LLMError("The app has reached today's limit on AI use. Try again tomorrow, or ask whoever runs it to raise the limit.")
+        used["calls"] += 1
+        _write_usage(used)
+
+
+def _add_tokens(tokens: int) -> None:
+    with _usage_lock:
+        used = usage_today()
+        used["tokens"] += tokens
+        _write_usage(used)
+
+
 def _model() -> str:
     if provider() == "standin":
         return "stand-in (not the Claude API)"
@@ -225,6 +285,7 @@ def _complete(prompt: str, system: str = SYSTEM_PROMPT, schema: dict | None = No
         reply = standin.complete(prompt, system, schema)
         _record_usage()
         return reply
+    _reserve_call()
     model = _model()
     output_config: dict = {"effort": "medium"}
     if schema is not None:
@@ -256,7 +317,9 @@ def _complete(prompt: str, system: str = SYSTEM_PROMPT, schema: dict | None = No
         raise LLMError("The server couldn't reach the AI model. Check the internet connection and try again.") from error
 
     if usage := getattr(response, "usage", None):
-        _record_usage(getattr(usage, "input_tokens", 0) or 0, getattr(usage, "output_tokens", 0) or 0)
+        input_tokens, output_tokens = getattr(usage, "input_tokens", 0) or 0, getattr(usage, "output_tokens", 0) or 0
+        _record_usage(input_tokens, output_tokens)
+        _add_tokens(input_tokens + output_tokens)
     if response.stop_reason == "refusal":
         raise LLMError("The AI model declined to answer this request.")
     if response.stop_reason == "max_tokens":

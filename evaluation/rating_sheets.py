@@ -63,6 +63,16 @@ def _cases(results_csv: Path | None = None) -> list[tuple[str, str, object, obje
     return rows
 
 
+def _run_provider(results_csv: Path | None) -> str | None:
+    """The provider the run itself recorded, so the sheets aren't labeled with
+    whatever provider happens to be set when they are made."""
+    if results_csv is None or not results_csv.exists():
+        return None
+    with results_csv.open(encoding="utf-8") as file:
+        providers = {row.get("provider", "") for row in csv.DictReader(file)} - {""}
+    return ", ".join(sorted(providers)) or None
+
+
 def _write(path: Path, header: list[str], rows: list[list]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as file:
@@ -73,7 +83,7 @@ def _write(path: Path, header: list[str], rows: list[list]) -> None:
 
 def make(results_csv: Path | None) -> None:
     """Write shuffled, blind rating sheets for each rater plus answer keys, from a saved run."""
-    provider = llm.provider()
+    provider = _run_provider(results_csv) or llm.provider()
     cases = _cases(results_csv)
     bullets_before, bullets_after, factual = [], [], []
     for case, _, before, after in cases:
@@ -94,7 +104,8 @@ def make(results_csv: Path | None) -> None:
 
     alignment_rows = [[case, job, after.to_text(), ""] for case, job, _, after in cases]
     note = [f"# Bullets and grades come from provider: {provider}"
-            + (" (stand-in, not the Claude API)" if provider == "standin" else "")]
+            + (" (stand-in, not the Claude API)" if provider == "standin" else "")
+            + (f", run {results_csv.name}" if results_csv and results_csv.exists() else "")]
 
     for rater in RATERS:
         _write(RATINGS_DIR / f"clarity_{rater}.csv", ["item", "case", "bullet", "clarity_1_to_5"], clarity_rows)
