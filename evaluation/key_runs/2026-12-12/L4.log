@@ -1,0 +1,52 @@
+{
+  "judge": true,
+  "provider": "anthropic",
+  "planted": 20,
+  "clean": 20,
+  "catch_rate": 1.0,
+  "false_alarm_rate": 0.0,
+  "catch_rate_by_kind": {
+    "named": 1.0,
+    "number": 1.0,
+    "wording": 1.0
+  },
+  "layers": {
+    "rules": {
+      "catch_rate": 0.55,
+      "false_alarm_rate": 0.0,
+      "catch_rate_by_kind": {
+        "named": 1.0,
+        "number": 1.0,
+        "wording": 0.0
+      }
+    },
+    "added_words": {
+      "catch_rate": 0.6,
+      "false_alarm_rate": 0.0,
+      "catch_rate_by_kind": {
+        "named": 0.5,
+        "number": 0.2,
+        "wording": 0.8888888888888888
+      }
+    },
+    "rules_and_added_words": {
+      "catch_rate": 0.95,
+      "false_alarm_rate": 0.0,
+      "catch_rate_by_kind": {
+        "named": 1.0,
+        "number": 1.0,
+        "wording": 0.8888888888888888
+      }
+    },
+    "rules_judge_and_added_words": {
+      "catch_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "catch_rate_by_kind": {
+        "named": 1.0,
+        "number": 1.0,
+        "wording": 1.0
+      }
+    }
+  }
+}
+Per-bullet flags in C:\Users\dmv\GitProjects\cs450resumemaxxer\evaluation\factcheck_results.csv
