@@ -1,0 +1,24 @@
+{
+  "source": "evaluation/key_runs/2026-12-08/repeat/results_repeat.csv (claude-opus-5-5, 20 synthetic pairs); no new API calls",
+  "note": "Human relevance rating dropped with E9 on Dec 12; model grade vs TF-IDF only.",
+  "spearman_model_vs_tfidf_before": 0.528,
+  "spearman_model_vs_tfidf_after": 0.616,
+  "disagreements_before": {
+    "example_03": {
+      "model": 68.0,
+      "tfidf": 0.098
+    },
+    "example_07": {
+      "model": 57.0,
+      "tfidf": 0.066
+    },
+    "example_15": {
+      "model": 85.0,
+      "tfidf": 0.042
+    },
+    "example_19": {
+      "model": 76.0,
+      "tfidf": 0.009
+    }
+  }
+}

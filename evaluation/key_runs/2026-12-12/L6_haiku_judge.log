@@ -1,0 +1,10 @@
+{
+ "judged": 113,
+ "of": 113,
+ "judge_flagged": 0,
+ "added_words_flagged": 2,
+ "calls": 113,
+ "input_tokens": 64007,
+ "output_tokens": 2319,
+ "cost_usd": 0.302
+}
