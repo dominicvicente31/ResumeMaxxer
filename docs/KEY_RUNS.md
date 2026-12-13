@@ -15,7 +15,7 @@ One page for whoever has a working key (copy `.env.example` to `.env`, put the k
 | 3 | L2, E6 repeat | `python -m evaluation.run_eval --out evaluation/e2c/results_e2c.csv` (make the folder first) | $0.80 | The three files it writes |
 | 3b | L2, L4 | `python -m evaluation.claim_review make --resumes evaluation/e2c/results_e2c_resumes.json --judge` | about $0.40 | `evaluation/ratings/claims/` (a teammate then fills `claims_sheet.csv` and runs `claim_review check`) |
 | 4 | L7 | `python -m evaluation.alignment_checks stability` | about $0.35 | The printed report (the whole JSON) |
-| 5 | L5 | `python -m evaluation.advice_review make --results evaluation/e2c/results_e2c.csv` | about $0.10 | `evaluation/ratings/advice/advice_pack.json` and the two `advice_rater_*.csv` sheets |
+| 5 | L5 | Dropped Dec 12; no longer in `key_runs` | | |
 | 6 | L6 | `RESUME_MAXXER_MODEL=<cheaper model> python -m evaluation.run_eval --out evaluation/e2d/results_e2d.csv`, then `python -m evaluation.compare_runs evaluation/e2c/results_e2c.csv evaluation/e2d/results_e2d.csv` | depends on the model | The comparison output and the files in `evaluation/e2d/` |
 | 7 | B8 | From `frontend/`: `E2E_EXPECT_KEY=1 npm run e2e`, then `npm run demo:check` | $0.08 | Done Dec 7: 63/63 and 9/9 |
 
@@ -24,4 +24,4 @@ Notes:
 - The final locked run (E5, E6) comes after the last prompt change, and a repeat of it shows the numbers hold.
 - Costs are the plan's estimates, not measured for steps 4 to 6. Set `RESUME_MAXXER_PRICE_INPUT` and `RESUME_MAXXER_PRICE_OUTPUT` (dollars per million tokens) to see the real total printed.
 - Step 6 changes only the model. Use the prompts as they are on the branch, so the two runs differ in one thing.
-- Rating sheets for E3, E4 and E9 are made from a saved run, so they cost nothing: `python -m evaluation.rating_sheets make --results evaluation/e2b/results_e2b.csv`.
+- E3 and E9 were dropped Dec 12. Rating sheets for E4 (and the old E3/E9 sheets) are made from a saved run, so they cost nothing: `python -m evaluation.rating_sheets make --results evaluation/e2b/results_e2b.csv`.

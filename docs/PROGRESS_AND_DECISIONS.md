@@ -103,7 +103,7 @@ The original schedule slipped once: the week 1 checkpoint (first real-key run by
 - [ ] Report sections assigned by Dec 7
 - [ ] Report draft by Dec 10
 - [ ] Demo rehearsed once with the real key ([DEMO_SCRIPT.md](DEMO_SCRIPT.md))
-- [ ] Human ratings collected (E3, E4, E9) or listed as a limitation
+- [ ] E4 read confirmed; E3, E9 and L5 dropped Dec 12 and listed as a limitation
 - [ ] Team decides whether to keep the strict rewrite prompt given the smaller clarity gain
 
 ## Sources

@@ -15,13 +15,12 @@ order KEY_RUNS.md gives and keeps their output together.
 | E6 | L2, E6 | run_eval: a repeat run with the current prompts | $0.80 |
 | L2 | L2, L4 | claim_review make --judge on that repeat run (sheet for the hand read) | $0.40 |
 | L7 | L7 | alignment_checks stability | $0.35 |
-| L5 | L5 | advice_review make on that repeat run (sheets for two raters) | $0.10 |
 | L6 | L6 | run_eval again on --cheaper-model, then compare_runs | depends on the model |
 | M7 | M7 | alignment_checks length on data/job_postings (skipped when empty) | $0.15 |
 
 Set RESUME_MAXXER_PRICE_INPUT and RESUME_MAXXER_PRICE_OUTPUT first to get
 dollar totals in the run manifests. What people still do afterwards: the L2
-hand read (claims_sheet.csv), the L5 ratings, and reading the L6 comparison.
+hand read (claims_sheet.csv) and reading the L6 comparison. (L5 was dropped Dec 12.)
 """
 
 from __future__ import annotations
@@ -49,7 +48,6 @@ def steps(out: Path, cheaper_model: str | None) -> list[tuple[str, list[str], di
         ("E6", ["evaluation.run_eval", "--out", str(repeat)], {}),
         ("L2", ["evaluation.claim_review", "make", "--resumes", str(repeat_resumes), "--judge"], {}),
         ("L7", ["evaluation.alignment_checks", "stability"], {}),
-        ("L5", ["evaluation.advice_review", "make", "--results", str(repeat)], {}),
     ]
     if cheaper_model:
         cheaper = out / "cheaper" / "results_cheaper.csv"
@@ -97,7 +95,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"    {status}")
         if name == "L1" and result.returncode != 0:
             sys.exit(f"The smoke test failed; stopping before anything else spends money. See {log}.")
-    print(f"\nDone. Logs and files in {options.out}. Next: the L2 hand read and the L5 ratings (see docs/KEY_RUNS.md).")
+    print(f"\nDone. Logs and files in {options.out}. Next: the L2 hand read (see docs/KEY_RUNS.md).")
 
 
 if __name__ == "__main__":
