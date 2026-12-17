@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { USING_MOCK, getStatus } from "../api/client.js";
+import DemoBanner from "./DemoBanner.jsx";
 import ErrorBoundary from "./ErrorBoundary.jsx";
 
 /**
@@ -72,6 +73,7 @@ export default function Layout() {
   return (
     <div className="app">
       <a href="#main" className="skip-link">Skip to content</a>
+      <DemoBanner />
       {/* On the home page, at the top, the header joins the hero into one dark card. */}
       <header className={`topbar${home && atTop && !banner ? " joined" : ""}`}>
         <NavLink to="/" className="brand"><strong>Resume</strong> Maxxer</NavLink>

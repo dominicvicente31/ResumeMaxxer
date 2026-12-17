@@ -1,0 +1,51 @@
+# Render Blueprint for the public demo (Live Demo Kit): the FastAPI backend in
+# Docker and the React frontend as a static site. In Render: New -> Blueprint ->
+# pick this repo. Paste ANTHROPIC_API_KEY in the dashboard (sync: false keeps it
+# out of git). If Render gives a service a different URL than below, update
+# RESUME_MAXXER_CORS and VITE_API_BASE_URL to match. See DEMO.md.
+services:
+  - type: web
+    name: resume-maxxer-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RESUME_MAXXER_MODEL
+        value: claude-opus-5-5
+      - key: RESUME_MAXXER_CORS
+        value: https://resume-maxxer-web.onrender.com
+      - key: DEMO_MODE
+        value: hybrid                       # replay | hybrid | live (resume_maxxer/demo_guard.py)
+      - key: DEMO_RATE_LIMIT                # model-calling requests per visitor per hour
+        value: "5"
+      - key: DEMO_RATE_WINDOW
+        value: "3600"
+      - key: DEMO_DAILY_CAP                 # model-calling requests per day, everyone
+        value: "40"
+      - key: RESUME_MAXXER_MAX_CALLS_PER_DAY  # llm.py's own cap on API calls, the backstop
+        value: "100"
+
+  - type: web
+    name: resume-maxxer-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://resume-maxxer-api.onrender.com
+      - key: VITE_DEMO
+        value: "1"
+      - key: VITE_PORTFOLIO_URL
+        value: https://dominic-vicente.com
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "frame-ancestors 'self' https://dominic-vicente.com https://www.dominic-vicente.com"
+    routes:
+      - type: rewrite                       # React Router: unknown paths serve index.html
+        source: /*
+        destination: /index.html

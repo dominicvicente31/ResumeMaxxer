@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+.api_usage
+**/__pycache__
+frontend
+evaluation
+data
+docs
+tests
+models
+demo

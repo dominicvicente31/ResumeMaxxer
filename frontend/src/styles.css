@@ -522,3 +522,13 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 .entry-actions { margin-bottom: 0.5rem; }
 /* Words a model-written bullet added beyond what the student wrote (design suggestion 1). */
 mark.added { background: #dff3e6; color: #135c33; border-bottom: 2px solid var(--success); padding: 0 1px; }
+
+/* Public demo (DemoBanner.jsx, VITE_DEMO=1) */
+.demo-banner {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 1rem;
+  padding: 0.5rem 1rem; background: #166016; color: #fff; font-size: 0.875rem; text-align: center;
+}
+.demo-banner a { color: #fff; text-decoration: underline; }
+.demo-samples { margin: 0 0 1.5rem; }
+.demo-samples p { margin: 0 0 0.5rem; }
+.demo-sample-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }

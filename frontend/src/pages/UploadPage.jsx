@@ -13,6 +13,8 @@ import { getPrimary } from "../history/historyStore.js";
 import { useUpload } from "../context/UploadContext.jsx";
 import { acknowledgePrivacy, hasAcknowledgedPrivacy } from "../privacy.js";
 import Arrow from "../components/Arrow.jsx";
+import { IS_DEMO } from "../components/DemoBanner.jsx";
+import { DEMO_SAMPLES } from "../demo/samples.js";
 
 export default function UploadPage() {
   const navigate = useNavigate();
@@ -59,6 +61,13 @@ export default function UploadPage() {
     setUsePrimary(false);
   };
 
+  // Demo: fill the form with a fictional resume and its job; the server has saved replies for these.
+  const useSample = (sample) => {
+    pick(new File([sample.resume], sample.fileName, { type: "text/plain" }));
+    setMakePrimary(false);
+    setJobDescription(sample.jobDescription);
+  };
+
   const submit = (event) => {
     event.preventDefault();
     setJobTouched(true);
@@ -83,6 +92,19 @@ export default function UploadPage() {
     <section className="narrow">
       <h1>Upload your resume</h1>
       <p className="muted">Accepted formats: {SUPPORTED_EXTENSIONS.map((e) => "." + e).join(", ")}</p>
+
+      {IS_DEMO && (
+        <div className="demo-samples" role="group" aria-labelledby="demo-samples-title">
+          <p id="demo-samples-title"><strong>Try an example</strong> <span className="muted">· fictional students, instant results</span></p>
+          <div className="demo-sample-buttons">
+            {DEMO_SAMPLES.map((sample) => (
+              <button key={sample.fileName} type="button" className="button" onClick={() => useSample(sample)}>
+                {sample.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <form onSubmit={submit} noValidate>
         {primary && (
