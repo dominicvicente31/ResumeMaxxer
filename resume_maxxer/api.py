@@ -19,12 +19,12 @@ import queue
 import threading
 from collections.abc import Iterator
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 
-from resume_maxxer import docx_export, llm, parser, pdf_export
+from resume_maxxer import demo_fixtures, demo_guard, docx_export, llm, parser, pdf_export
 from resume_maxxer.evaluate import check_bullet, evaluate
 from resume_maxxer.models import Resume
 
@@ -33,6 +33,9 @@ DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.docu
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024 * 1024
 
 app = FastAPI(title="Resume Maxxer API")
+# Public-demo limits (off unless DEMO_MODE is set). Added before CORS so CORS
+# wraps it and the browser can read its 413 and 429 replies.
+demo_guard.install_demo_guard(app)
 app.add_middleware(
     CORSMiddleware,
     # `or`, not a default argument: .env.example ships RESUME_MAXXER_CORS= (empty),
@@ -82,8 +85,12 @@ def _read_upload(file: UploadFile) -> tuple[str, str]:
     return name, text
 
 
+DEMO_ONLY_EXAMPLES = "This demo runs on the example resumes. Pick one of the examples on the Upload page to see it work."
+
+
 @app.post("/api/evaluate")
 def evaluate_resume(
+    http: Request,
     job_description: str = Form(""),
     file: UploadFile | None = File(None),
     resume_text: str = Form(""),
@@ -105,7 +112,9 @@ def evaluate_resume(
     still plain HTTP errors.
 
     Status codes: 400 job description too short, 422 the resume can't be used
-    (the frontend shows its Incompatible page).
+    (the frontend shows its Incompatible page). In the public demo
+    (demo_guard): 503 for input that isn't an example in replay mode, 429 past
+    the demo limits; the examples come from demo_fixtures without a model call.
     """
     if problem := llm.job_description_problem(job_description):
         raise HTTPException(400, problem)
@@ -116,13 +125,28 @@ def evaluate_resume(
     else:
         raise HTTPException(422, "No file was uploaded.")
 
+    example = {"resume_text": text, "job_description": job_description.strip()}
+    if demo_guard.mode() in {"replay", "hybrid"}:
+        saved = demo_fixtures.lookup("/api/evaluate", example)
+        if saved is not None:
+            body = {"fileName": name, **saved}
+            if stream:
+                return StreamingResponse(iter([json.dumps({"type": "result", **body}) + "\n"]), media_type="application/x-ndjson")
+            return body
+        if demo_guard.mode() == "replay":
+            raise HTTPException(503, DEMO_ONLY_EXAMPLES)
+    if llm.is_configured():
+        demo_guard.charge(http)
+
     def result(evaluation: dict, revised: Resume) -> dict:
-        return {
+        body = {
             "fileName": name,
             "resumeText": text,
             "evaluation": evaluation,
             "revisedResume": revised.to_dict(),
         }
+        demo_fixtures.record("/api/evaluate", example, {k: v for k, v in body.items() if k != "fileName"})
+        return body
 
     if stream:
         return StreamingResponse(
@@ -226,7 +250,7 @@ class RegenerateRequest(BaseModel):
 
 
 @app.post("/api/regenerate-bullet")
-def regenerate_bullet(request: RegenerateRequest) -> dict:
+def regenerate_bullet(request: RegenerateRequest, http: Request) -> dict:
     """Ask the model for a new rewrite of one original bullet.
 
     503 without an API key (the frontend disables the button), 502 if the
@@ -236,6 +260,9 @@ def regenerate_bullet(request: RegenerateRequest) -> dict:
         raise HTTPException(400, "There is no original bullet to rewrite.")
     if not llm.is_configured():
         raise HTTPException(503, "Regenerating needs an Anthropic API key on the server.")
+    if demo_guard.mode() == "replay":
+        raise HTTPException(503, "Regenerating is turned off in this demo.")
+    demo_guard.charge(http)
     try:
         rewritten = llm.revise_bullets([request.original], request.job_description, avoid=request.avoid)
     except llm.LLMError as error:
@@ -269,7 +296,7 @@ def _draft_problems(resume: Resume) -> list[str]:
 
 
 @app.post("/api/draft")
-def draft_resume(request: DraftRequest) -> dict:
+def draft_resume(request: DraftRequest, http: Request) -> dict:
     """Build a new resume from questionnaire answers.
 
     Each experience and project's facts (the student's own words) become
@@ -284,6 +311,10 @@ def draft_resume(request: DraftRequest) -> dict:
     problems = _draft_problems(resume)
     if problems:
         raise HTTPException(400, " ".join(problems))
+    if demo_guard.mode() == "replay":
+        raise HTTPException(503, "Creating a resume is turned off in this demo. " + DEMO_ONLY_EXAMPLES)
+    if llm.is_configured():
+        demo_guard.charge(http)
 
     warnings: list[str] = []
     if not llm.is_configured():
